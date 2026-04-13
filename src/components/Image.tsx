@@ -26,9 +26,10 @@ export const Image: React.FC<ImageProps> = ({ asset, placeholder, slug }) => (
       </div>
     )}
     {asset && (
-      <img 
-        src={`/images/${asset}.jpg`} 
-        alt={asset} 
+      <img
+        src={`/images/${asset}.jpg`}
+        alt={asset.replace(/-/g, ' ')}
+        loading="lazy"
         style={{
           width: '100%',
           height: 'auto',

@@ -73,18 +73,18 @@ export const PoetryGrid: React.FC<PoetryGridProps> = ({ structure, isMobile }) =
             const adjustedCol1 = {
               ...col1,
               fraction: col1.fraction === 1 ? 1 : 2, // Do not grow fraction 1 columns
-              type: col1.type as 'logo' | 'image' | 'poem' | 'empty',
+              type: col1.type,
             };
 
             const adjustedCol2 = col2
               ? {
                   ...col2,
                   fraction: col2.fraction === 1 ? 1 : 2,
-                  type: col2.type as 'logo' | 'image' | 'poem' | 'empty',
+                  type: col2.type,
                 }
               : {
                   fraction: 1,
-                  type: 'empty',
+                  type: 'empty' as const,
                 };
 
             adjustedRows.push({

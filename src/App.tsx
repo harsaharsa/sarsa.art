@@ -1,12 +1,13 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Contact } from './pages/Contact';
+import { lazy, Suspense, useRef, useEffect } from 'react';
 import { PoetryGrid } from './components/PoetryGrid';
 import { poetryGridStructure } from './poetryGridStructure';
 import { FloatingMenu } from './components/FloatingMenu';
 import { Logo } from './components/Logo';
-import { useRef, useEffect } from 'react';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import { useWindowSize } from './hooks/useWindowSize';
+
+const Contact = lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
 
 const PoetryGridPage = () => {
   const poetryGridRef = useRef<HTMLDivElement>(null);
@@ -81,7 +82,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<PoetryGridPage />} />
         <Route path="/:slug" element={<PoetryGridPage />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/contact" element={<Suspense fallback={null}><Contact /></Suspense>} />
       </Routes>
     </Router>
   );

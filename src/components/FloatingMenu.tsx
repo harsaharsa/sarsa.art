@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useWindowSize } from '../hooks/useWindowSize';
 import { poetryGridStructure } from '../poetryGridStructure';
+import { ColumnProps } from './Column';
 import { poems } from '../poems/poems';
 import { Link } from 'react-router-dom';
 
@@ -17,8 +18,8 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
   // Extract poems in order from grid structure
   const orderedPoemSlugs = poetryGridStructure.rows
     .flatMap(row => row.columns)
-    .filter(column => column.type === 'poem')
-    .map(column => (column as { poem: string }).poem);
+    .filter((column): column is ColumnProps & { poem: string } => column.type === 'poem' && !!column.poem)
+    .map(column => column.poem);
 
   // Filter and sort the poems array based on the grid structure order
   const orderedPoems = orderedPoemSlugs
@@ -45,6 +46,8 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
         <div className="w-full flex justify-between px-4">
           <button
             onClick={toggleMenu}
+            aria-expanded={isOpen}
+            aria-controls="poem-menu"
             style={{ fontFamily: "Georgia", fontSize: "16px", lineHeight: "20px", color: "black" }}
             className="text-gray-800"
           >
@@ -59,15 +62,28 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
           </Link>
         </div>
         {isOpen && (
-          <ul className={`bg-white absolute p-4 overflow-y-auto ${
-            isSingleColumn ? 'left-0 right-0 min-h-screen' : 'min-w-[200px]'
-          }`}>
+          <ul
+            id="poem-menu"
+            role="menu"
+            className={`bg-white absolute p-4 overflow-y-auto ${
+              isSingleColumn ? 'left-0 right-0 min-h-screen' : 'min-w-[200px]'
+            }`}
+          >
             {orderedPoems.map((poem) => (
               <li
                 key={poem.slug}
+                role="menuitem"
+                tabIndex={0}
                 onClick={() => {
                   onPoemSelect(poem.slug);
                   setIsOpen(false);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onPoemSelect(poem.slug);
+                    setIsOpen(false);
+                  }
                 }}
                 className={`p-2 cursor-pointer transition-colors duration-200 hover:bg-gray-100 ${
                   activeSlug === poem.slug ? 'font-bold' : ''
