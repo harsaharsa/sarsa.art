@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useWindowSize } from '../hooks/useWindowSize';
 import { poetryGridStructure } from '../poetryGridStructure';
 import { ColumnProps } from './Column';
@@ -26,12 +26,33 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
     .map(slug => poems.find(poem => poem.slug === slug))
     .filter((poem): poem is NonNullable<typeof poem> => poem !== undefined);
 
+  const menuRef = useRef<HTMLDivElement>(null);
+
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen && isSingleColumn) {
+      document.body.style.overflow = 'hidden';
+      return () => { document.body.style.overflow = ''; };
+    }
+  }, [isOpen, isSingleColumn]);
+
   return (
-    <div className="fixed top-0 left-0 z-50 w-full">
+    <div ref={menuRef} className="fixed top-0 left-0 z-50 w-full">
       {/* White background */}
       <div 
         className="absolute top-0 left-0 w-full h-12"
@@ -66,8 +87,9 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
             id="poem-menu"
             role="menu"
             className={`bg-white absolute p-4 overflow-y-auto ${
-              isSingleColumn ? 'left-0 right-0 min-h-screen' : 'min-w-[200px]'
+              isSingleColumn ? 'left-0 right-0' : 'min-w-[200px]'
             }`}
+            style={{ top: '48px', maxHeight: 'calc(100vh - 48px)' }}
           >
             {orderedPoems.map((poem) => (
               <li

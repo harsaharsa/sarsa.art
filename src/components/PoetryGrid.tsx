@@ -145,7 +145,7 @@ export const PoetryGrid: React.FC<PoetryGridProps> = ({ structure, isMobile }) =
           overflowX: 'hidden',
           position: 'relative',
           maxWidth: '100%', // Always limit to screen width
-          gap: columnCount === 1 ? '200px' : '0px',
+          gap: columnCount === 1 ? '60px' : '0px',
         }}
       >
         {processedStructure.rows.map((row, index) => (

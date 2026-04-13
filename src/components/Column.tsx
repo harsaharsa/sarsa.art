@@ -39,7 +39,9 @@ export const Column: React.FC<ColumnProps> = ({ fraction, type, asset, poem, bac
       style={{
         gridColumn: `span ${fraction}`,
         backgroundColor: backgroundColor || "transparent",
-        minHeight: '400px',
+        minHeight: type === 'empty'
+          ? (isSingleColumn ? (backgroundColor ? '80px' : '0px') : '400px')
+          : '400px',
         position: 'relative',
         zIndex: type === "poem" || type === "image" ? 2 : 0,
         maxWidth: '100vw',
