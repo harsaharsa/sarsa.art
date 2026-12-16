@@ -1,6 +1,7 @@
 import React from 'react';
-import Lottie from 'react-lottie';
+import Lottie from 'lottie-react';
 import animationData from '../animations/logo_outlined.json';
+import { BREAKPOINT_2COL } from '../constants/layout';
 
 interface AnimationProps {
   width?: number;
@@ -11,18 +12,9 @@ interface AnimationProps {
 
 export const Logo = React.forwardRef<HTMLDivElement, AnimationProps>(
   ({ height = 400, className = '', isInline = false }, ref) => {
-    const defaultOptions = {
-      loop: true,
-      autoplay: true,
-      animationData: animationData,
-      rendererSettings: {
-        preserveAspectRatio: 'xMidYMid slice',
-      },
-    };
-
     return (
       <div
-        className={`${className} ${isInline ? 'mx-auto' : 'fixed top-0 right-[840px]'}`}
+        className={`${className} ${isInline ? 'mx-auto' : 'fixed-logo'}`}
         ref={ref}
         style={{
           marginTop: '48px',
@@ -31,13 +23,15 @@ export const Logo = React.forwardRef<HTMLDivElement, AnimationProps>(
           alignItems: 'center',
           pointerEvents: isInline ? 'none' : 'auto',
           width: '100%',
-          maxWidth: '840px'
+          maxWidth: `${BREAKPOINT_2COL}px`,
+          ...(isInline ? {} : { top: 0, right: `${BREAKPOINT_2COL}px` }),
         }}
       >
         <Lottie
-          options={defaultOptions}
-          height={height}
-          width="100%"
+          animationData={animationData}
+          loop
+          autoplay
+          style={{ height, width: '100%' }}
         />
       </div>
     );

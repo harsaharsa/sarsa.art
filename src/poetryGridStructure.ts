@@ -174,6 +174,31 @@ export const poetryGridStructure: PoetryGridStructure = {
         {
           fraction: 1,
           type: "empty",
+          hideFirst: true,
+        },
+        {
+          fraction: 1,
+          type: "poem",
+          backgroundColor: colors.pink,
+          textColor: colors.black,
+          poem: "neon-butterfly"
+        },
+        {
+          fraction: 1,
+          type: "empty",
+        },
+        {
+          fraction: 1,
+          type: "empty",
+          hideFirst: true,
+        }
+      ]
+    },
+    {
+      columns: [
+        {
+          fraction: 1,
+          type: "empty",
         },
         {
           fraction: 1,
@@ -302,6 +327,27 @@ export const poetryGridStructure: PoetryGridStructure = {
     {
       columns: [
         {
+          fraction: 2,
+          type: "empty",
+          hideFirst: true,
+        },
+        {
+          fraction: 1,
+          type: "poem",
+          backgroundColor: colors.yellow,
+          textColor: colors.black,
+          poem: "the-rave"
+        },
+        {
+          fraction: 1,
+          type: "empty",
+          hideFirst: true,
+        }
+      ]
+    },
+    {
+      columns: [
+        {
           fraction: 1,
           type: "empty",
           hideFirst: true,
@@ -402,6 +448,27 @@ export const poetryGridStructure: PoetryGridStructure = {
     {
       columns: [
         {
+          fraction: 1,
+          type: "poem",
+          backgroundColor: colors.black,
+          textColor: colors.white,
+          poem: "mi-amore"
+        },
+        {
+          fraction: 1,
+          type: "empty",
+          backgroundColor: colors.black,
+        },
+        {
+          fraction: 2,
+          type: "empty",
+          hideFirst: true,
+        }
+      ]
+    },
+    {
+      columns: [
+        {
           fraction: 2,
           type: "empty",
           hideFirst: true,
@@ -443,7 +510,7 @@ export const poetryGridStructure: PoetryGridStructure = {
           type: "poem",
           backgroundColor: colors.yellow,
           textColor: colors.black,
-          poem: "the-rave"
+          poem: "sweet-was-yesterday"
         },
         {
           fraction: 3,

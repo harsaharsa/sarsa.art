@@ -4,6 +4,7 @@ import { poetryGridStructure } from '../poetryGridStructure';
 import { ColumnProps } from './Column';
 import { poems } from '../poems/poems';
 import { Link } from 'react-router-dom';
+import { BREAKPOINT_2COL } from '../constants/layout';
 
 interface FloatingMenuProps {
   onPoemSelect: (slug: string) => void;
@@ -13,15 +14,13 @@ interface FloatingMenuProps {
 export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, activeSlug }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { width } = useWindowSize();
-  const isSingleColumn = width < 840;
+  const isSingleColumn = width < BREAKPOINT_2COL;
 
-  // Extract poems in order from grid structure
   const orderedPoemSlugs = poetryGridStructure.rows
     .flatMap(row => row.columns)
     .filter((column): column is ColumnProps & { poem: string } => column.type === 'poem' && !!column.poem)
     .map(column => column.poem);
 
-  // Filter and sort the poems array based on the grid structure order
   const orderedPoems = orderedPoemSlugs
     .map(slug => poems.find(poem => poem.slug === slug))
     .filter((poem): poem is NonNullable<typeof poem> => poem !== undefined);
@@ -43,7 +42,6 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isOpen]);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (isOpen && isSingleColumn) {
       document.body.style.overflow = 'hidden';
@@ -53,7 +51,6 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
 
   return (
     <div ref={menuRef} className="fixed top-0 left-0 z-50 w-full">
-      {/* White background */}
       <div 
         className="absolute top-0 left-0 w-full h-12"
         style={{
@@ -62,22 +59,22 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
         }}
       />
       
-      {/* Menu content */}
       <div className="relative pt-3 flex gap-4">
         <div className="w-full flex justify-between px-4">
           <button
             onClick={toggleMenu}
             aria-expanded={isOpen}
             aria-controls="poem-menu"
-            style={{ fontFamily: "Georgia", fontSize: "16px", lineHeight: "20px", color: "black" }}
-            className="text-gray-800"
+            className="font-poetry text-poetry-base text-black"
           >
             POEMS
           </button>
+          <a href="https://www.sarsa.art/" className="font-poetry text-poetry-base text-black">
+            HARRI SARSA
+          </a>
           <Link
             to="/contact"
-            style={{ fontFamily: "Georgia", fontSize: "16px", lineHeight: "20px", color: "black" }}
-            className="text-gray-800"
+            className="font-poetry text-poetry-base text-black"
           >
             CONTACT
           </Link>
@@ -107,10 +104,9 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({ onPoemSelect, active
                     setIsOpen(false);
                   }
                 }}
-                className={`p-2 cursor-pointer transition-colors duration-200 hover:bg-gray-100 ${
+                className={`p-2 cursor-pointer transition-colors duration-200 hover:bg-gray-100 font-poetry text-poetry-base text-black ${
                   activeSlug === poem.slug ? 'font-bold' : ''
                 }`}
-                style={{ fontFamily: "Georgia", fontSize: "16px", lineHeight: "20px", color: "black" }}
               >
                 {poem.title}
               </li>

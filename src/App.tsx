@@ -1,11 +1,12 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { lazy, Suspense, useRef, useEffect } from 'react';
+import { lazy, Suspense, useRef, useEffect, useLayoutEffect } from 'react';
 import { PoetryGrid } from './components/PoetryGrid';
 import { poetryGridStructure } from './poetryGridStructure';
 import { FloatingMenu } from './components/FloatingMenu';
 import { Logo } from './components/Logo';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import { useWindowSize } from './hooks/useWindowSize';
+import { BREAKPOINT_4COL, LOGO_SCROLL_STEP, MENU_OFFSET } from './constants/layout';
 
 const Contact = lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
 
@@ -14,10 +15,10 @@ const PoetryGridPage = () => {
   const logoRef = useRef<HTMLDivElement>(null);
   const activeSlug = useScrollSpy(poetryGridRef);
   const { width } = useWindowSize();
-  const isMobile = width < 1680;
-  const MENU_OFFSET = 47;
+  const isCompactLayout = width < BREAKPOINT_4COL;
 
-  const scrollToPoem = (slug: string) => {
+  const scrollToPoem = (slug: string, behavior: ScrollBehavior = 'smooth') => {
+    if (!/^[a-z0-9-]+$/.test(slug)) return;
     const poemElement = poetryGridRef.current?.querySelector(`[data-poem-slug="${slug}"]`);
     if (poemElement) {
       const elementPosition = poemElement.getBoundingClientRect().top;
@@ -25,32 +26,25 @@ const PoetryGridPage = () => {
       
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior
       });
     }
   };
 
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      const hash = window.location.hash.slice(1);
-      const pathParts = window.location.pathname.split('/');
-      const pathSlug = pathParts[pathParts.length - 1];
-      
-      const slugToScrollTo = hash || pathSlug;
-      
-      if (slugToScrollTo) {
-        scrollToPoem(slugToScrollTo);
-      }
-    }, 100);
-
-    return () => clearTimeout(timeoutId);
+  // Resolve the original link before the scroll spy starts updating the URL.
+  useLayoutEffect(() => {
+    const followLink = () => {
+      const slug = window.location.hash.slice(1) || window.location.pathname.split('/')[1];
+      if (slug) scrollToPoem(slug, 'instant');
+    };
+    followLink();
+    window.addEventListener('hashchange', followLink);
+    return () => window.removeEventListener('hashchange', followLink);
   }, []);
 
   useEffect(() => {
     const handleLogoScroll = () => {
-      if (poetryGridRef.current) {
-        poetryGridRef.current.scrollBy({ top: 100, behavior: 'smooth' });
-      }
+      window.scrollBy({ top: LOGO_SCROLL_STEP, behavior: 'smooth' });
     };
 
     const logoElement = logoRef.current;
@@ -68,9 +62,9 @@ const PoetryGridPage = () => {
   return (
     <div className="min-h-screen relative">
       <FloatingMenu onPoemSelect={scrollToPoem} activeSlug={activeSlug} />
-      {!isMobile && <Logo ref={logoRef} className="fixed-logo" />}
-      <div ref={poetryGridRef} className="scrollable-poetry-grid">
-        <PoetryGrid structure={poetryGridStructure} isMobile={isMobile} />
+      {!isCompactLayout && <Logo ref={logoRef} className="fixed-logo" />}
+      <div ref={poetryGridRef} className="poetry-grid-container">
+        <PoetryGrid structure={poetryGridStructure} isCompactLayout={isCompactLayout} />
       </div>
     </div>
   );

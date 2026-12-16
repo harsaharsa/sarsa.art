@@ -3,16 +3,18 @@ import { Column, ColumnProps } from './Column';
 
 interface RowProps {
   columns: ColumnProps[];
-  isMobile: boolean;
+  isCompactLayout: boolean;
   isSingleColumn?: boolean;
 }
 
+function columnKey(column: ColumnProps, index: number): string {
+  return column.poem ?? column.asset ?? column.slug ?? `empty-${index}`;
+}
 
-export const Row: React.FC<RowProps> = ({ columns, isMobile, isSingleColumn }) => {
-  // Adjust column fractions for mobile if necessary
+export const Row: React.FC<RowProps> = ({ columns, isCompactLayout, isSingleColumn }) => {
   const adjustedColumns = columns.map((column) => ({
     ...column,
-    fraction: isMobile ? Math.min(column.fraction, 2) : column.fraction,
+    fraction: isCompactLayout ? Math.min(column.fraction, 2) : column.fraction,
   }));
 
   return (
@@ -24,7 +26,7 @@ export const Row: React.FC<RowProps> = ({ columns, isMobile, isSingleColumn }) =
       }}
     >
       {adjustedColumns.map((column, index) => (
-        <Column key={index} {...column} isSingleColumn={isSingleColumn} />
+        <Column key={columnKey(column, index)} {...column} isSingleColumn={isSingleColumn} />
       ))}
     </div>
   );
