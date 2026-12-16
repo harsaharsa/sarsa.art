@@ -12,7 +12,8 @@ try {
  const directory='../src/poems/txt/'
  const expected=readdirSync(directory).filter(n=>n.endsWith('.txt')).sort().map(file=>file.slice(0,-4))
  const go=async path=>{
-   const response=await page.goto(site.origin+path,{waitUntil:'domcontentloaded'})
+   // With JavaScript disabled, DOMContentLoaded can precede the reader stylesheet.
+   const response=await page.goto(site.origin+path,{waitUntil:'load'})
    assert.equal(response.status(),200,path)
  }
  const canonical=async path=>assert.equal(await page.$eval('link[rel=canonical]',link=>link.href),'https://poetry.sarsa.art'+path)
