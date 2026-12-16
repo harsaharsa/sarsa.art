@@ -23,11 +23,12 @@ try {
     await page.setViewport({width,height:900})
     const data=await page.evaluate(()=>({
       overflow:document.documentElement.scrollWidth-innerWidth,
+      upright:[...document.querySelectorAll("h1,h1 *")].every(e=>getComputedStyle(e).fontStyle==="normal"),
       name:document.querySelector('h1').textContent.trim(),image:document.images[0].naturalWidth,
       buttons:[...document.querySelectorAll('a[href^="mailto:"]')].map(e=>e.href),
       links:[...document.querySelectorAll('a[href^="#"]')].every(e=>document.getElementById(e.hash.slice(1)))
     }))
-    assert.ok(data.overflow<=0&&data.links&&data.image===800&&data.name==='Harri Sakari Sarsa',JSON.stringify(data)+width)
+    assert.ok(data.overflow<=0&&data.links&&data.image===800&&data.upright&&data.name==='Harri Sakari Sarsa',JSON.stringify(data)+width)
     assert.ok(data.buttons.some(s=>s.includes('Speaking%20invitation'))&&data.buttons.some(s=>s.includes('product%20consulting')))
     if([390,768,1440].includes(width)){
       await page.screenshot({path:'.tmp/hero'+width+'.png'})
