@@ -49,7 +49,8 @@ summary{padding-block:.15em}
  h2{font-size:29px;letter-spacing:-.03em}
  article{grid-template-columns:32% 68%}
  article>div+div{padding:11px var(--pad) 11px 22px}
- #berlin .project{padding:12px}
+ #appgyver .project,#berlin .project{padding:12px}
+ #appgyver figcaption{font-size:10px;margin-top:7px}
  .caption{margin-bottom:5px}
  .caption h3{font-size:20px;letter-spacing:-.02em}
  .caption span{display:none}

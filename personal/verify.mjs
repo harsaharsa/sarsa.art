@@ -20,7 +20,7 @@ try {
   assert.equal(res.status(),200)
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
   assert.deepEqual(await page.$$eval('#work h3',els=>els.map(e=>e.textContent)),['AppGyver','Know Thyself','Bioenergetics Berlin'])
-  assert.deepEqual(await page.$$eval('#work .artwork img',imgs=>imgs.map(img=>[img.naturalWidth,img.naturalHeight,!!img.alt])),[[1200,630,true],[1200,630,true],[2013,1348,true]])
+  assert.deepEqual(await page.$$eval('#work .artwork img',imgs=>imgs.map(img=>[img.naturalWidth,img.naturalHeight,!!img.alt])),[[2850,1842,true],[1200,630,true],[2013,1348,true]])
   assert.ok(await page.$('#know-thyself a[href="https://knowthyself.page/"]'))
   await page.emulateMediaType('print')
   assert.ok(await page.$$eval('article .artwork img',images=>images.every(img=>img.getBoundingClientRect().width>200&&img.getBoundingClientRect().height>110)))

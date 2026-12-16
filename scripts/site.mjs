@@ -30,7 +30,7 @@ function assets(key){
    write(dest+'/favicon.svg',read('personal/assets/favicon.svg','utf8').replace('#a1a8ff','#ffd700'))
    urls.push('/contact','/terms','/privacy','/refunds')
  } else {
-   for(const name of ['harri.jpg','appgyver.svg','bioenergetics-berlin.jpg','know-thyself.png','favicon.svg'])copy('personal/assets/'+name,dest+'/assets/'+name)
+   for(const name of ['harri.jpg','composer-pro.png','composer-pro-LICENSE.txt','bioenergetics-berlin.jpg','know-thyself.png','favicon.svg'])copy('personal/assets/'+name,dest+'/assets/'+name)
    write(dest+'/style.css',read('brand/identity.css','utf8')+'\n'+read('personal/style.css','utf8'))
    const slugs=collection.map(p=>p.slug)
    write(dest+'/poem-links.js',`function followPoem(){
