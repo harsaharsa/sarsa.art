@@ -30,7 +30,7 @@ const html=`<!DOCTYPE html>
     </div>
     <img class="portrait" src="data:image/jpeg;base64,${photo}" alt="Harri Sakari Sarsa">
   </section>
-  <div class="persona"><p>AI &amp; product consultant. Speaker. Based in Berlin.<br>Former CPO at AppGyver and ASILAB.</p><div><a href="#consulting">Work with me ↓</a><a href="#speaking">Invite me to speak ↓</a></div></div>
+  <div class="persona"><p>AI product consultant. Speaker. Based in Berlin.<br>Former CPO at AppGyver and ASILAB.</p><div><a href="#consulting">Work with me ↓</a><a href="#speaking">Invite me to speak ↓</a></div></div>
   ${sections.replace('src="assets/composer-pro.png"','src="data:image/png;base64,'+appgyver+'"').replace('src="assets/know-thyself.png"','src="data:image/png;base64,'+project+'"').replace('src="assets/bioenergetics-berlin.jpg"','src="data:image/jpeg;base64,'+berlin+'"')}
   ${footer}
 </div>

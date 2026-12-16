@@ -1,4 +1,5 @@
 ---
+import {stylesheet} from '../stylesheet.mjs'
 import Mark from '../../src/shared/Mark.astro'
 import Player from '../../src/shared/Player.astro'
 ---
@@ -7,7 +8,7 @@ import Player from '../../src/shared/Player.astro'
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harri Sakari Sarsa · AI &amp; product consultant and speaker</title>
+  <title>Harri Sakari Sarsa · AI product consultant and speaker</title>
   <meta name="description" content="I help teams decide what to build with AI, fix products that get stuck and hand over working software. Former CPO at AppGyver and ASILAB. Based in Berlin.">
   <meta name="author" content="Harri Sakari Sarsa">
   <meta name="theme-color" content="#a1a8ff">
@@ -19,7 +20,7 @@ import Player from '../../src/shared/Player.astro'
   <link rel="icon" href="assets/favicon.svg">
   <link rel="preload" href="assets/personal.svg" as="image">
   <Player />
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href={stylesheet('.generated/www/style.css')}>
   <script is:inline src="poem-links.js"></script>
 </head>
 <body id="top">
@@ -43,7 +44,7 @@ import Player from '../../src/shared/Player.astro'
       <img class="portrait" src="assets/harri.jpg" width="800" height="800" alt="Black and white portrait of Harri Sakari Sarsa" fetchpriority="high">
     </section>
     <div class="persona">
-      <p>AI &amp; product consultant. Speaker. Based in Berlin. <br>Former CPO at AppGyver and ASILAB.</p>
+      <p>AI product consultant. Speaker. Based in Berlin. <br>Former CPO at AppGyver and ASILAB.</p>
       <div><a href="#consulting">Work with me ↓</a><a href="#speaking">Invite me to speak ↓</a></div>
     </div>
     <section class="wrap work" id="work" aria-labelledby="work-title">
@@ -60,7 +61,7 @@ import Player from '../../src/shared/Player.astro'
             <a class="artwork" href="https://www.sarsa.art/assets/composer-pro.png" title="View full-size screenshot">
               <img src="assets/composer-pro.png" width="2850" height="1842" alt="AppGyver Composer Pro showing a mobile booking form and the visual logic behind its Book Now button" loading="eager">
             </a>
-            <figcaption>Composer Pro <a href="https://github.com/SAP-archive/teched2021-DEV161/tree/main/exercises/exC">SAP TechEd 2021 ↗</a></figcaption>
+            <figcaption><span>Composer Pro</span> <a href="https://github.com/SAP-archive/teched2021-DEV161/tree/main/exercises/exC">SAP TechEd 2021 ↗</a></figcaption>
           </figure>
         </div>
         <div>
@@ -95,7 +96,7 @@ import Player from '../../src/shared/Player.astro'
     </section>
     <div class="band">
       <section id="consulting" class="wrap split" aria-labelledby="consult-title">
-        <div><p class="label">Expert consulting</p><h2 id="consult-title">AI &amp; product</h2></div>
+        <div><p class="label">Expert consulting</p><h2 id="consult-title">AI product consulting</h2></div>
         <div>
           <p class="big">Bring me a decision your team keeps revisiting, or an AI feature that gives a convincing wrong answer.</p>
           <p>We’ll pick a real example and agree on what would count as solved. I’ll work directly with your team, from the first diagnosis to the handover.</p>

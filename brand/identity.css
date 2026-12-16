@@ -68,7 +68,8 @@ article .project{padding:0;display:grid;place-items:center;min-width:0}
 #appgyver figure{width:100%;margin:0;min-width:0}
 #appgyver .artwork{cursor:zoom-in}
 #appgyver .artwork:focus-visible{outline-offset:4px}
-#appgyver figcaption{display:flex;justify-content:space-between;margin-top:1em;font:500 clamp(13px,1vw,18px)/1.3 Arial,sans-serif}
+#appgyver figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-top:16px;color:#fff;font:normal clamp(21px,1.8vw,32px)/1.2 Georgia,serif}
+#appgyver figcaption a{font:500 clamp(16px,1.25vw,22px)/1.35 Arial,sans-serif}
 #know-thyself .project{background:#100e0d}
 #berlin .project{background:var(--yellow);padding:clamp(22px,3.8vw,80px)}
 .artwork,.artwork img{display:block;width:100%;height:auto}

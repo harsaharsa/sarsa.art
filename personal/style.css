@@ -41,16 +41,17 @@ summary{padding-block:.15em}
  #mark,#mark.ready{background-image:url(assets/personal.svg);width:220px}
  .panel p:not(.tiny){font-size:22px;max-width:21em}
  .portrait{height:224px;aspect-ratio:1}
- .persona{padding:13px var(--pad)}
+ .persona{padding:11px var(--pad)}
  .persona p{font-size:18px;line-height:1.25}
  .persona br{display:none}
  .persona br::after{content:" "}
- .section-title{padding:12px var(--pad)}
+ .section-title{padding:10px var(--pad)}
  h2{font-size:29px;letter-spacing:-.03em}
  article{grid-template-columns:32% 68%}
  article>div+div{padding:11px var(--pad) 11px 22px}
  #appgyver .project,#berlin .project{padding:12px}
- #appgyver figcaption{font-size:10px;margin-top:7px}
+ #appgyver figcaption{font-size:16px;margin-top:7px;gap:4px}
+ #appgyver figcaption a{font-size:13px}
  .caption{margin-bottom:5px}
  .caption h3{font-size:20px;letter-spacing:-.02em}
  .caption span{display:none}
@@ -61,7 +62,7 @@ summary{padding-block:.15em}
  article p:first-of-type:not(.label){font-size:17px}
  article p+p{margin-top:5px;line-height:1.25}
  .more,.links a{margin-top:6px;font-size:12px}
- section.print-only{padding:18px var(--pad);border-top:1px solid}
+ section.print-only{padding:12px var(--pad);border-top:1px solid}
  .print-only h2{font-size:25px;margin-bottom:8px}
  footer{margin-top:auto;border-top:1px solid;padding:13px var(--pad);font-size:13px}
 }

@@ -22,7 +22,9 @@ try {
   assert.deepEqual(await page.$$eval('#work h3',els=>els.map(e=>e.textContent)),['AppGyver','Know Thyself','Bioenergetics Berlin'])
   assert.deepEqual(await page.$$eval('#work .artwork img',imgs=>imgs.map(img=>[img.naturalWidth,img.naturalHeight,!!img.alt])),[[2850,1842,true],[1200,630,true],[2013,1348,true]])
   assert.ok(await page.$('#know-thyself a[href="https://knowthyself.page/"]'))
+  const creditSizes=()=>page.$$eval('#appgyver figcaption > *',els=>els.map(e=>parseFloat(getComputedStyle(e).fontSize)))
   await page.emulateMediaType('print')
+  assert.deepEqual(await creditSizes(),[16,13])
   assert.ok(await page.$$eval('article .artwork img',images=>images.every(img=>img.getBoundingClientRect().width>200&&img.getBoundingClientRect().height>110)))
   await page.emulateMediaType('screen')
   const paths=()=>page.$$eval('#animation svg path',els=>els.map(e=>e.getAttribute('d')).join(''))
@@ -37,6 +39,8 @@ try {
   await page.click('#motion')
   for (const width of [320,390,740,768,940,1024,1440,1920]) {
     await page.setViewport({width,height:900})
+    const [label,source]=await creditSizes()
+    assert.ok(label>=20&&source>=16,'Legible Composer Pro caption at '+width)
     const data=await page.evaluate(()=>({
       overflow:document.documentElement.scrollWidth-innerWidth,
       upright:[...document.querySelectorAll("h1,h1 *")].every(e=>getComputedStyle(e).fontStyle==="normal"),

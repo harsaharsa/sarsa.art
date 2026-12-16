@@ -25,6 +25,12 @@ try {
  span{font:27px/1.2 Arial,sans-serif;display:block;margin-top:33px}
  </style><div><p>Should this<br>be AI?</p><span>www.sarsa.art</span></div>${readFileSync('logos/personal.svg','utf8')}`)
  await page.screenshot({path:'dist/LinkedIn-cover.png'})
+ await page.setViewport({width:600,height:600})
+ await page.setContent(`<!doctype html><style>
+ body{margin:0;height:600px;display:grid;place-items:center;background:#ffd700}
+ svg{width:90%;height:auto}
+ </style>`+readFileSync('logos/formation.svg','utf8'))
+ await page.screenshot({path:'dist/Sarsa-Formation-LinkedIn.png'})
  for(const filename of readdirSync('logos').filter(n=>n.endsWith('.svg')&&!n.includes('-motion'))){
    const svg=readFileSync('logos/'+filename,'utf8')
    const [,w,h]=svg.match(/width="(\d+)" height="(\d+)"/)
@@ -33,6 +39,6 @@ try {
    await page.screenshot({path:'dist/png/'+filename.replace('.svg','.png'),omitBackground:true})
  }
  copyFileSync('preview.html','dist/Preview.html')
- execFileSync('zip',['-q','-r','-FS','../Sarsa-Identity.zip','png','Sarsa-Identity.pdf','LinkedIn-cover.png','Preview.html','Sarsa-motion.gif'],{cwd:'dist'})
+ execFileSync('zip',['-q','-r','-FS','../Sarsa-Identity.zip','png','Sarsa-Identity.pdf','LinkedIn-cover.png','Sarsa-Formation-LinkedIn.png','Preview.html','Sarsa-motion.gif'],{cwd:'dist'})
  execFileSync('zip',['-q','-r','Sarsa-Identity.zip','logos','-x','*/.DS_Store'])
 } finally {await browser.close()}
