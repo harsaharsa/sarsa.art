@@ -33,9 +33,9 @@ h3{font-size:clamp(35px,3.8vw,72px);max-width:10em}
 .download{gap:.65em}
 article>div,.split>div{padding:var(--pad)}
 article p+p,.split p+p,details p{margin-top:1em}
-article:nth-of-type(1) .project,.band{background:var(--paper)}
+.band{background:var(--paper)}
 article:nth-of-type(2)>div:last-child,.verse{background:var(--blue)}
-article:nth-of-type(3) .project,#speaking>div:first-child{background:var(--yellow)}
+#speaking>div:first-child{background:var(--yellow)}
 .label{margin-bottom:1.6em}
 .more,.links a,.button{display:inline-block;margin-top:1.4em}
 .links a+a{margin-left:1.3em}
@@ -58,22 +58,23 @@ section{scroll-margin-top:52px}
   .panel{padding:32px var(--pad)}
   .section-title{gap:20px}
   .label{margin-bottom:15px}
-  article:nth-of-type(2)>div:first-child{background:var(--blue)}
   article:nth-of-type(2)>div:last-child{background:white}
   footer a:last-child{margin:0}
 }
 
-.screen-label{display:block}
 .readable{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#know-thyself .project{padding:0;background:#100e0d;display:flex;align-items:center}
-#know-thyself .label{display:none}
+article .project{padding:0;display:grid;place-items:center;min-width:0}
+#appgyver .project{background:#1237c5}
+#know-thyself .project{background:#100e0d}
+#berlin .project{background:var(--yellow);padding:clamp(22px,3.8vw,80px)}
 .artwork,.artwork img{display:block;width:100%;height:auto}
 .artwork:hover{opacity:1}
 .artwork:focus-visible{outline:3px solid white;outline-offset:-6px}
-
-#berlin .artwork{margin-top:1.75em;max-width:31rem}
 #berlin .artwork:focus-visible{outline:2px solid #111;outline-offset:4px}
-@media screen and (min-width:701px){#berlin>div+div{align-self:center}}
+.caption{display:flex;flex-wrap:wrap;gap:.45em 1em;align-items:baseline;margin-bottom:1.55em}
+.caption span{font:500 clamp(12px,.95vw,16px)/1.4 Arial,sans-serif;letter-spacing:.065em;text-transform:uppercase}
+.caption h3{max-width:none;font-size:clamp(28px,2.4vw,47px);letter-spacing:-.035em}
+@media screen and (min-width:701px){article>div+div{align-self:center}article:nth-of-type(2){background:var(--blue)}}
 
 .skip{position:absolute;left:1em;top:-8em;z-index:5;background:#111;color:white;padding:1em}
 .skip:focus{top:0}
@@ -109,7 +110,7 @@ summary{padding-block:.15em}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  :root{font-size:15px;--pad:38px}
  body{min-height:296.6mm;display:flex;flex-direction:column}
- #know-thyself .screen-label,.skip,.mast nav,#motion,.persona div,.download,.band,#speaking,.verse,.artwork,#animation{display:none!important}
+ .skip,.mast nav,#motion,.persona div,.download,.band,#speaking,.verse,#animation{display:none!important}
  .print-only{display:block}
  .mast{display:flex;padding:0 var(--pad);min-height:48px}
  .mast .signature{font-size:19px;padding:0}
@@ -125,17 +126,18 @@ summary{padding-block:.15em}
  .section-title{padding:12px var(--pad)}
  h2{font-size:29px;letter-spacing:-.03em}
  article{grid-template-columns:32% 68%}
- article>div, #know-thyself .project{padding:15px 24px 15px var(--pad)}
- article>div+div{padding:15px var(--pad) 15px 24px}
- #know-thyself .project{display:block;background:white}
- #know-thyself .label{display:block}
+ article>div+div{padding:11px var(--pad) 11px 22px}
+ #berlin .project{padding:12px}
+ .caption{margin-bottom:5px}
+ .caption h3{font-size:20px;letter-spacing:-.02em}
+ .caption span{display:none}
  .readable{position:static;width:auto;height:auto;white-space:normal;clip-path:none}
  h1 .readable{display:none}
  h3{font-size:27px;line-height:1.08;letter-spacing:-.035em}
  .label{font-size:10px;letter-spacing:.025em;margin-bottom:10px}
- article p:first-of-type:not(.label){font-size:18px}
- article p+p{margin-top:7px;line-height:1.27}
- .more,.links a{margin-top:8px;font-size:12px}
+ article p:first-of-type:not(.label){font-size:17px}
+ article p+p{margin-top:5px;line-height:1.25}
+ .more,.links a{margin-top:6px;font-size:12px}
  section.print-only{padding:18px var(--pad);border-top:1px solid}
  .print-only h2{font-size:25px;margin-bottom:8px}
  footer{margin-top:auto;border-top:1px solid;padding:13px var(--pad);font-size:13px}
