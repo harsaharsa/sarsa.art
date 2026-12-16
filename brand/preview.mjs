@@ -5,6 +5,7 @@ const mark=(id)=>read('logos/'+id+'-motion.svg','utf8')
 const url='https://www.sarsa.art/'
 const photo=read('../personal/assets/harri.jpg').toString('base64')
 const project=read('../personal/assets/know-thyself.png').toString('base64')
+const appgyver=read('../personal/assets/appgyver.svg').toString('base64')
 const berlin=read('../personal/assets/bioenergetics-berlin.jpg').toString('base64')
 const style=read('identity.css','utf8')
 const person=read('../personal/pages/index.astro','utf8')
@@ -30,7 +31,7 @@ const html=`<!DOCTYPE html>
     <img class="portrait" src="data:image/jpeg;base64,${photo}" alt="Harri Sakari Sarsa">
   </section>
   <div class="persona"><p>AI &amp; product consultant. Speaker. Based in Berlin.<br>Former CPO at AppGyver and ASILAB.</p><div><a href="#consulting">Work with me ↓</a><a href="#speaking">Invite me to speak ↓</a></div></div>
-  ${sections.replace('src="assets/know-thyself.png"','src="data:image/png;base64,'+project+'"').replace('src="assets/bioenergetics-berlin.jpg"','src="data:image/jpeg;base64,'+berlin+'"')}
+  ${sections.replace('src="assets/appgyver.svg"','src="data:image/svg+xml;base64,'+appgyver+'"').replace('src="assets/know-thyself.png"','src="data:image/png;base64,'+project+'"').replace('src="assets/bioenergetics-berlin.jpg"','src="data:image/jpeg;base64,'+berlin+'"')}
   ${footer}
 </div>
 <div id="company" data-page hidden>

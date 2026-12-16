@@ -32,7 +32,7 @@ summary{padding-block:.15em}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  :root{font-size:15px;--pad:38px}
  body{min-height:296.6mm;display:flex;flex-direction:column}
- #know-thyself .screen-label,.skip,.mast nav,#motion,.persona div,.download,.band,#speaking,.verse,.artwork,#animation{display:none!important}
+ .skip,.mast nav,#motion,.persona div,.download,.band,#speaking,.verse,#animation{display:none!important}
  .print-only{display:block}
  .mast{display:flex;padding:0 var(--pad);min-height:48px}
  .mast .signature{font-size:19px;padding:0}
@@ -48,17 +48,18 @@ summary{padding-block:.15em}
  .section-title{padding:12px var(--pad)}
  h2{font-size:29px;letter-spacing:-.03em}
  article{grid-template-columns:32% 68%}
- article>div, #know-thyself .project{padding:15px 24px 15px var(--pad)}
- article>div+div{padding:15px var(--pad) 15px 24px}
- #know-thyself .project{display:block;background:white}
- #know-thyself .label{display:block}
+ article>div+div{padding:11px var(--pad) 11px 22px}
+ #berlin .project{padding:12px}
+ .caption{margin-bottom:5px}
+ .caption h3{font-size:20px;letter-spacing:-.02em}
+ .caption span{display:none}
  .readable{position:static;width:auto;height:auto;white-space:normal;clip-path:none}
  h1 .readable{display:none}
  h3{font-size:27px;line-height:1.08;letter-spacing:-.035em}
  .label{font-size:10px;letter-spacing:.025em;margin-bottom:10px}
- article p:first-of-type:not(.label){font-size:18px}
- article p+p{margin-top:7px;line-height:1.27}
- .more,.links a{margin-top:8px;font-size:12px}
+ article p:first-of-type:not(.label){font-size:17px}
+ article p+p{margin-top:5px;line-height:1.25}
+ .more,.links a{margin-top:6px;font-size:12px}
  section.print-only{padding:18px var(--pad);border-top:1px solid}
  .print-only h2{font-size:25px;margin-bottom:8px}
  footer{margin-top:auto;border-top:1px solid;padding:13px var(--pad);font-size:13px}
