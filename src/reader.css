@@ -6,17 +6,75 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
 a:hover,summary:hover,button:hover{text-decoration:underline}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:fixed;z-index:6;left:1em;top:.3em;padding:.6em;background:#ffd700}
-header{position:sticky;z-index:5;top:0;background:white}
-header nav{display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:var(--nav);gap:10px}
-header a,summary,button{font:inherit;text-decoration:none;cursor:pointer;text-transform:uppercase;display:block;padding:12px 0}
-summary{list-style:none}summary::-webkit-details-marker{display:none}
-button{border:0;background:none}
-button[hidden]{display:none}
-details[open] summary{text-decoration:underline;text-underline-offset:.2em}
-ol{position:absolute;left:0;top:100%;list-style:none;background:#fff;max-height:calc(100dvh - var(--nav));padding:0 16px 16px;overflow:auto;overscroll-behavior:contain}
-ol a{text-transform:none;padding:12px 8px}
-ol a:hover{background:#f7f6eb}
-[aria-current]{font-weight:bold}
+[hidden]{display:none!important}
+body{padding-top:var(--nav)}
+header{position:fixed;inset:0 0 auto;z-index:5;background:#111;color:#fff;font:15px/1.25 Arial,sans-serif}
+header nav,summary,.other,.passage,.turn,.position,.directory-head,.directory-foot{display:flex;align-items:center}
+header nav{height:var(--nav)}
+header a,summary,header button{color:inherit;text-decoration:none;cursor:pointer}
+header :is(a,button,summary):focus-visible{outline-offset:-3px}
+summary{height:var(--nav);list-style:none;padding-inline:24px;gap:12px;color:#111;background:#ffd700;font:20px/1 Georgia,serif}
+summary::-webkit-details-marker{display:none}
+.lines{display:grid;gap:5px;width:18px}
+.lines::before,.lines::after{content:'';height:2px;background:currentColor}
+[open] .lines::before{transform:translateY(3.5px) rotate(45deg)}
+[open] .lines::after{transform:translateY(-3.5px) rotate(-45deg)}
+.passage{flex:1;min-width:0;justify-content:center}
+.turn{max-width:100%;gap:8px}
+.turn a,.begin,.other a,.other button{height:var(--nav);display:flex;align-items:center;justify-content:center}
+.turn .prev,.turn .next{font:24px/1 Arial,sans-serif;min-width:44px}
+.turn .prev:hover,.turn .next:hover,header button:hover{background:#333;text-decoration:none}
+.position{gap:16px;min-width:0;padding:0 8px}
+.title,.begin{font:19px/1.3 Georgia,serif}
+.title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.number{font:14px/1.25 Arial,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.position .number{color:#ffd700}
+.other{gap:24px;margin-right:18px}
+header button{border:0;background:none;font:inherit;width:44px;font-size:0}
+header button::before{content:'';height:15px;width:5px;border-inline:4px solid}
+header button[data-paused=true]::before{height:0;width:0;border:9px solid transparent;border-left:14px solid;margin-right:-10px}
+.directory{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - var(--nav));background:#f7f6eb;color:#111;overflow:auto;overscroll-behavior:contain;border-bottom:1px solid;--side:clamp(16px,4vw,70px)}
+.directory-head,.directory-foot{justify-content:space-between;gap:14px;padding:14px var(--side)}
+.directory-head{position:sticky;top:0;background:inherit;border-bottom:1px solid;z-index:1}
+.collection{font:clamp(22px,3vw,42px)/1.1 Georgia,serif;white-space:nowrap}
+.directory input{border:1px solid #111;border-radius:0;background:transparent;color:inherit;width:min(22rem,52%);padding:10px;font:16px/1.25 Arial,sans-serif}
+.directory input::placeholder{color:#555}
+.directory input:focus-visible{outline:2px solid #111;outline-offset:2px}
+.directory ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4vw;padding:0 var(--side);list-style:none}
+.directory li{min-width:0;border-bottom:1px solid #aaa99f}
+.directory ol a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:14px 10px;scroll-margin-block:100px 12px}
+.directory ol a:hover{background:#a1a8ff;text-decoration:none}
+.directory ol a[aria-current]{background:#ffd700}
+.directory .number{padding-top:4px}
+.poem-name{font:clamp(20px,1.8vw,28px)/1.18 Georgia,serif}
+.opening{display:block;color:#444;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.directory [role=status]{padding:30px var(--side)}
+.directory-foot a{padding:10px 0;text-decoration:underline}
+@media(min-width:1000px){
+  header nav{display:grid;grid-template-columns:1fr minmax(0,1.7fr) 1fr}
+  header details{justify-self:start}
+  .other{justify-self:end}
+}
+@media(max-width:999px){
+  .other{margin:0 6px 0 0}
+  .other a{display:none}
+  .directory ol{grid-template-columns:1fr}
+}
+@media(max-width:630px){
+  summary{padding:0 12px;gap:8px;font-size:18px}
+  .turn{gap:0}
+  .title{display:none}
+  .position{padding-inline:3px}
+  .directory-head{gap:8px}
+  .directory input{width:55%;padding-inline:6px}
+  .directory ol a{gap:12px;padding:12px 6px}
+  .begin{font-size:17px}
+}
+@media(max-width:365px){
+  .directory-head{align-items:stretch;flex-direction:column}
+  .directory input{width:100%}
+  .directory ol a{scroll-margin-top:118px}
+}
 .masthead{position:fixed;top:var(--nav);left:50%;transform:translateX(-50%);width:min(100%,840px);height:400px;pointer-events:none;z-index:1}
 #mark,#animation{display:block;width:100%;height:100%}
 #mark{background:url(/assets/poetry.svg) center/ min(71.11%,439px) auto no-repeat}
@@ -54,15 +112,10 @@ h2 a{text-decoration:none;text-decoration-thickness:1px}
   .masthead{position:absolute}
   #mark{background-size:71.11% auto}
   h1,h2{font-size:32px;line-height:38px}
-  ol{width:100%}
   .single nav{flex-direction:column;align-items:start}
-  header nav{font-size:clamp(12px,3vw,16px);padding:0 3vw;gap:6px}
-  #motion{order:1}
-}
-@media(max-width:365px){
-  header nav{font-size:11px;padding-inline:8px;gap:4px}
 }
 @media print{
+  body{padding-top:0}
   header,.masthead,.single nav,.space,.photo{display:none}
   .grid{display:block;overflow:visible}
   .cell,article,.single article{background:#fff!important;color:#000!important;min-height:0;padding:0}

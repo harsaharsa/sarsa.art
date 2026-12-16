@@ -1,5 +1,6 @@
 ---
 import {collection} from './poems/collection.mjs'
+import PoemNav from './PoemNav.astro'
 import Player from './shared/Player.astro'
 import './reader.css'
 interface Props {title:string;description:string;path:string;grid?:boolean;poem?:boolean}
@@ -36,20 +37,7 @@ const schema={
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <nav aria-label="Poetry">
-      <details id="contents">
-        <summary>Poems</summary>
-        <ol>
-          <li><a href="/">All poems</a></li>
-          {collection.map(entry=><li><a href={grid?'#'+entry.slug:'/'+entry.slug+'/'} aria-current={path==='/'+entry.slug+'/'?'page':undefined}>{entry.title}</a></li>)}
-        </ol>
-      </details>
-      <a href="https://www.sarsa.art/">Harri Sarsa</a>
-      {grid && <button id="motion" type="button" hidden>Pause motion</button>}
-      <a href="/contact/">Contact</a>
-    </nav>
-  </header>
+  <PoemNav {path} {grid}/>
   <main id="main"><slot/></main>
   <script>
     import './reader'
