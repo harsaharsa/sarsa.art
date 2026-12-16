@@ -2,6 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read,existsSync} from 'node:fs'
 import {collection,parsePoem,validate} from '../src/poems/collection.mjs'
+import {closeLoop} from '../brand/loop.mjs'
 import {rows} from '../src/poems/grid.mjs'
 
 test('Stanzas, line breaks, Unicode and literal text are preserved',()=>{
@@ -27,7 +28,8 @@ test('Every placed photo has a JPEG and WebP',()=>{
 })
 test('Shared animation timing, native contours and letter order',()=>{
  const json=path=>JSON.parse(read(path,'utf8'))
- const source=json('src/animations/logo_outlined.json')
+ const source=json('brand/logos/poetry.json')
+ assert.deepEqual(source,closeLoop(json('src/animations/logo_outlined.json')))
  for(const [name,word] of [['personal','AI+PRODUCT'],['formation','FORMATION']]){
   const art=json('brand/logos/'+name+'.json')
   assert.equal(art.fr,source.fr)

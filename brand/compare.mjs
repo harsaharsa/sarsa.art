@@ -3,7 +3,7 @@ import {readFileSync as read} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const original=JSON.parse(read('../src/animations/logo_outlined.json'))
+const original=JSON.parse(read('logos/poetry.json'))
 const personal=JSON.parse(read('logos/personal.json'))
 assert.deepEqual(original.assets,personal.assets)
 assert.deepEqual(original.layers.filter(l=>l.ind<19),personal.layers.filter(l=>l.ind<19))
@@ -46,7 +46,7 @@ try{
   }
   return {frames:data[0].op,changed,painted}
  },[original,personal])
- console.log('Original vs personal, all name layers at 1080 × 700',result)
+ console.log('Poetry vs personal, all name layers at 1080 × 700',result)
  assert.equal(result.changed,0)
  assert.ok(result.painted>10000*original.op)
 }finally{await b.close()}

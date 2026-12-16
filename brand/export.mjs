@@ -2,14 +2,16 @@
 // curves once at build time, then interpolate paths in SVG without a player.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import {fileURLToPath} from 'node:url'
+import {closeLoop} from './loop.mjs'
 import {makePersonal} from './letters.mjs'
 import {launch} from '../personal/browser.mjs'
 import assert from 'node:assert/strict'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const source=JSON.parse(readFileSync('../src/animations/logo_outlined.json','utf8'))
+const source=closeLoop(JSON.parse(readFileSync('../src/animations/logo_outlined.json','utf8')))
 const personal=makePersonal(source)
 const company=makePersonal(source,true)
 mkdirSync('logos',{recursive:true})
+writeFileSync('logos/poetry.json',JSON.stringify(source))
 writeFileSync('logos/personal.json',JSON.stringify(personal))
 writeFileSync('logos/formation.json',JSON.stringify(company))
 const browser=await launch()

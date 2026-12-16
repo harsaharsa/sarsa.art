@@ -4,7 +4,7 @@ import {sites} from '../../scripts/sites.mjs'
 const key=process.env.SARSA_SITE||'poetry'
 const {logo}=sites[key as keyof typeof sites]
 const prefix=key==='www'?'':'/'
-const json=readFileSync(logo==='poetry'?'src/animations/logo_outlined.json':'brand/logos/'+logo+'.json','utf8')
+const json=readFileSync('brand/logos/'+logo+'.json','utf8')
 if(json.includes('</script'))throw Error('Invalid composition')
 ---
 <script is:inline type="application/json" id="logo-data" set:html={json}></script>

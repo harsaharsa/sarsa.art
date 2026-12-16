@@ -39,6 +39,6 @@ try {
    await page.screenshot({path:'dist/png/'+filename.replace('.svg','.png'),omitBackground:true})
  }
  copyFileSync('preview.html','dist/Preview.html')
- execFileSync('zip',['-q','-r','-FS','../Sarsa-Identity.zip','png','Sarsa-Identity.pdf','LinkedIn-cover.png','Sarsa-Formation-LinkedIn.png','Preview.html','Sarsa-motion.gif'],{cwd:'dist'})
+ execFileSync('zip',['-q','-r','-FS','../Sarsa-Identity.zip','png','Sarsa-Identity.pdf','LinkedIn-cover.png','Sarsa-Formation-LinkedIn.png','Preview.html','Sarsa-motion.gif','Sarsa-Formation.gif','Harri-Sakari-Sarsa.gif'],{cwd:'dist'})
  execFileSync('zip',['-q','-r','Sarsa-Identity.zip','logos','-x','*/.DS_Store'])
 } finally {await browser.close()}

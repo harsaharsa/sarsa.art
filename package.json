@@ -7,7 +7,7 @@
     "dev": "node scripts/site.mjs dev",
     "build": "node scripts/site.mjs build",
     "check": "astro check",
-    "test": "node --test scripts/collection.test.mjs && node scripts/check-sites.mjs",
+    "test": "node --test scripts/collection.test.mjs && node brand/check-loop.mjs && node scripts/check-sites.mjs",
     "verify": "npm run check && npm run build && npm test",
     "preview": "node scripts/site.mjs preview",
     "images": "node scripts/optimize-images.mjs",
