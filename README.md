@@ -36,3 +36,7 @@ npm run deploy:formation
 Verify after publication with `(cd personal && node verify.mjs https://www.sarsa.art && node check-poems.mjs https://poetry.sarsa.art)` and compare the five company pages and stylesheet with the files in `formation/`. Never upload the repository root, private proposals or environment files. For a rollback, republish the relevant folder from a known good revision or select its previous deployment on the host.
 
 The portfolio presents Muoto as a product in development. Its own code and the existing Spec Ops offer remain in the separate muoto.xyz repository. The website code retains its MIT license. Photographs, poems, personal marks and trademarks are separate from that license.
+
+## Domain migration
+
+Both [formation.sarsa.art](https://github.com/harsaharsa/formation.sarsa.art) and [poetry.sarsa.art](https://github.com/harsaharsa/poetry.sarsa.art) are archived repositories. Their former GitHub Pages deployments are disabled. The two Cloudflare projects above serve the subdomains from this source tree. The personal site handles old poem paths and hash links. After publishing, run `(cd personal && node check-redirects.mjs)` to check the generated paths and follow sample links through to the poems and contact page.
