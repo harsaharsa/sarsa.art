@@ -1,0 +1,125 @@
+@import './tokens.css';
+
+:root { line-height: 1.44; }
+
+header, footer, nav, .links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+}
+
+header, footer, .links, .panel a, .copy > a, dt, .meta {
+  font: 500 clamp(14px, 1.1vw, 18px)/1.4 Arial, sans-serif;
+}
+
+header, footer { padding: 0 var(--pad); min-height: 64px; }
+footer { padding-block: 26px; border-top: 1px solid; flex-wrap: wrap; }
+header nav { margin-left: auto; }
+header a, .signature { padding: .86em 0; display: block; text-decoration: none; }
+header a:hover { text-decoration: underline; }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gold { background: var(--gold); }
+.blue { background: var(--blue); }
+.paper { background: var(--paper); }
+.dark { background: var(--ink); color: white; }
+
+.panel, .copy { padding: var(--pad); }
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  gap: clamp(26px, 2.4vw, 50px);
+}
+.intro .panel { min-height: 35vw; }
+
+#mark { aspect-ratio: 2; background: center / contain no-repeat url(/assets/formation.svg); }
+
+h1, h2, h3 {
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: pretty;
+}
+h1, h2 { font-size: clamp(37px, 4.35vw, 88px); }
+.panel p, .lead {
+  font-size: clamp(24px, 2.25vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -.024em;
+  text-wrap: pretty;
+  max-width: 23em;
+}
+
+.photo, .art {
+  display: flex;
+  align-items: center;
+  background: #100e0d;
+  position: relative;
+}
+.art:hover, .photo:hover { opacity: 1; }
+.art:focus-visible, .photo:focus-visible { outline: 3px solid white; outline-offset: -6px; }
+
+img, picture { display: block; width: 100%; height: auto; }
+.photo picture { position: absolute; inset: 0; height: 100%; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+h3 { font-size: 1.55em; letter-spacing: -.025em; }
+.copy p + p, .copy p + h3, .doc p + p, .doc h3 { margin-top: 1em; }
+h3 + p { margin-top: .6em; }
+
+dl { margin-bottom: 1em; }
+dl > div {
+  border-top: 1px solid;
+  padding-block: 1em;
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 1em;
+  align-items: baseline;
+}
+
+.doc {
+  max-width: 45em;
+  margin: 0 auto;
+  padding: var(--pad) 1.4em 5em;
+  overflow-wrap: anywhere;
+}
+body:has(.doc) header { background: var(--gold); }
+.doc h1 { margin: .4em 0 .45em; }
+.doc h2 { font-size: 1.9em; margin: 1.3em 0 .6em; }
+.doc h2.eyebrow { font: 500 clamp(12px, .95vw, 16px)/1.38 Arial, sans-serif; letter-spacing: .065em; margin: 0; }
+.doc h3 { font-size: 1.32em; margin-bottom: .6em; }
+.doc li { margin-block: .5em; }
+.doc .meta { margin-bottom: 3em; }
+.doc section { margin-top: 3em; }
+.doc dl { margin-top: 1.3em; }
+.doc dt { color: #444; }
+
+@media (max-width: 850px) {
+  header { display: grid; grid-template-columns: 1fr auto; gap: 0; padding: 4px var(--pad); }
+  header nav { grid-row: 2; grid-column: 1 / -1; width: 100%; justify-content: flex-start; font-size: 14px; gap: 1.6em; }
+  .signature { font-size: 16px; }
+  #motion { font-size: 13px; }
+  header a { padding: .68em 0; }
+  footer, footer nav { gap: 1.1em; }
+}
+
+@media (max-width: 720px) {
+  header nav { justify-content: space-between; gap: 10px; }
+  .pair { display: block; }
+  .photo picture { position: static; height: auto; }
+  .photo img { aspect-ratio: 1.32; height: auto; }
+  .panel, .copy { padding: 36px var(--pad); }
+  .panel { gap: 30px; }
+  .intro .gold { gap: 48px; }
+  #work { display: flex; flex-direction: column-reverse; }
+  footer { align-items: flex-start; flex-direction: column; }
+  nav, .links { flex-wrap: wrap; }
+  dl > div { grid-template-columns: 1fr; gap: 4px; padding-block: .9em; }
+}
+
+@media print {
+  header nav, footer nav, button, #animation { display: none; }
+  #mark.ready { background-image: url(/assets/formation.svg); }
+}

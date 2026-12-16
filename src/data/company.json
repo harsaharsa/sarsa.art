@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Sarsa Formation OÜ",
+  "legalName": "Sarsa Formation OÜ",
+  "url": "https://www.sarsa.art/formation/",
+  "email": "harri@sarsa.art",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "EE-registrikood",
+    "value": "17290516"
+  },
+  "foundingDate": "2025-07-28",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Lõõtsa tn 1a",
+    "addressLocality": "Tallinn",
+    "postalCode": "11415",
+    "addressCountry": "EE"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Harri Sakari Sarsa",
+    "url": "https://www.sarsa.art/"
+  },
+  "description": "Sarsa Formation OÜ is Harri Sakari Sarsa’s Estonian company for software, AI and product consulting."
+}

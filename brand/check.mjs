@@ -1,9 +1,9 @@
-import {launch} from '../personal/browser.mjs'
+import {launch} from '../scripts/browser.mjs'
 import {fileURLToPath} from 'node:url'
 import {mkdirSync,readdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-mkdirSync('../personal/.tmp',{recursive:true})
+mkdirSync('../.tmp',{recursive:true})
 const browser=await launch()
 try{
  const page=await browser.newPage()
@@ -40,7 +40,7 @@ try{
    })
    console.log(id,width,result)
    assert.ok(result.width<=width&&result.anim&&!result.paused)
-   if([390,1360].includes(width))await page.screenshot({path:'../personal/.tmp/'+id+width+'.png'})
+   if([390,1360].includes(width))await page.screenshot({path:'../.tmp/'+id+width+'.png'})
   }
  }
  await page.click('#motion')

@@ -1,4 +1,4 @@
-import {launch} from '../personal/browser.mjs'
+import {launch} from '../scripts/browser.mjs'
 import {fileURLToPath} from 'node:url'
 import {mkdirSync,readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -16,7 +16,7 @@ try {
  div:nth-child(2){background:#ffd700}
  div:nth-child(3){background:#100e0d}img{width:100%;height:auto}
  svg{width:80%;height:auto}
- </style>`+['personal','formation','project','poetry'].map(n=>n==='project'?'<div><img src="data:image/png;base64,'+readFileSync('../personal/assets/know-thyself.png').toString('base64')+'"></div>':'<div>'+readFileSync('logos/'+n+'-motion.svg','utf8')+'</div>').join(''))
+ </style>`+['personal','formation','project','poetry'].map(n=>n==='project'?'<div><img src="data:image/png;base64,'+readFileSync('../public/assets/know-thyself.png').toString('base64')+'"></div>':'<div>'+readFileSync('logos/'+n+'-motion.svg','utf8')+'</div>').join(''))
  await page.evaluate(()=>document.querySelectorAll('svg').forEach(e=>e.pauseAnimations()))
  for(let i=0;i<164;i++){
    await page.evaluate(t=>document.querySelectorAll('svg').forEach(e=>e.setCurrentTime(t)),i/20)

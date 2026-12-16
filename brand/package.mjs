@@ -1,5 +1,5 @@
 // Create print and presentation assets from the same artwork as the preview.
-import {launch} from '../personal/browser.mjs'
+import {launch} from '../scripts/browser.mjs'
 import {fileURLToPath} from 'node:url'
 import {mkdirSync,readFileSync,readdirSync,copyFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'

@@ -2,7 +2,7 @@ import {readdirSync,readFileSync} from 'node:fs'
 import {rows} from './grid.mjs'
 
 const dir='src/poems/txt'
-const reserved=new Set(['contact','work','portfolio','consulting','speaking','top','main','poetry','404','assets','index','home','images','know-thyself'])
+const reserved=new Set(['contact','work','portfolio','consulting','speaking','top','main','poetry','formation','404','assets','index','home','images','know-thyself'])
 /** Split a single line into plain text and emphasis. Astro escapes each part.
  * @param {string} line
  */

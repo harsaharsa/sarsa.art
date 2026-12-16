@@ -1,27 +1,29 @@
 #!/usr/bin/env node
-// Resizes JPGs to max display width and generates WebP variants.
+// Resizes JPGs/PNGs to display widths and generates WebP variants across public/.
 // Run: node scripts/optimize-images.mjs
 
-import { execSync } from 'child_process';
-import { readdirSync } from 'fs';
-import { join } from 'path';
+import { execFileSync } from 'node:child_process'
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
 
-const MAX_WIDTH = 840;
-const IMAGE_DIRS = ['public/images'];
-
-for (const dir of IMAGE_DIRS) {
-  const jpgs = readdirSync(dir).filter((f) => f.endsWith('.jpg'));
-  for (const file of jpgs) {
-    const input = join(dir, file);
-    const webp = join(dir, file.replace(/\.jpg$/, '.webp'));
-
-    execSync(`magick "${input}" -resize "${MAX_WIDTH}x>" -quality 85 "${input}"`);
-    execSync(`cwebp -q 80 "${input}" -o "${webp}"`);
-    console.log(`Optimized ${input} → ${webp}`);
-  }
+for (const file of readdirSync('public/images').filter((f) => f.endsWith('.jpg'))) {
+  const input = join('public/images', file)
+  const webp = input.replace(/\.jpg$/, '.webp')
+  execFileSync('magick', [input, '-resize', '840x>', '-quality', '85', input])
+  execFileSync('cwebp', ['-quiet', '-q', '80', input, '-o', webp])
+  console.log(`Optimized ${input} → ${webp}`)
 }
 
-const ogImage = 'public/og-image.jpg';
-execSync(`magick "${ogImage}" -resize "1200x>" -quality 85 "${ogImage}"`);
-execSync(`cwebp -q 80 "${ogImage}" -o "public/og-image.webp"`);
-console.log(`Optimized ${ogImage}`);
+execFileSync('magick', ['public/og-image.jpg', '-resize', '1200x>', '-quality', '85', 'public/og-image.jpg'])
+execFileSync('cwebp', ['-quiet', '-q', '80', 'public/og-image.jpg', '-o', 'public/og-image.webp'])
+
+// Portfolio & company inline assets
+execFileSync('magick', ['public/assets/composer-pro.png', '-resize', '1400x>', '-quality', '85', 'public/assets/composer-pro-preview.jpg'])
+execFileSync('cwebp', ['-quiet', '-q', '82', 'public/assets/composer-pro-preview.jpg', '-o', 'public/assets/composer-pro-preview.webp'])
+
+execFileSync('magick', ['public/assets/bioenergetics-berlin.jpg', '-resize', '1400x>', '-quality', '85', 'public/assets/bioenergetics-berlin.jpg'])
+execFileSync('cwebp', ['-quiet', '-q', '82', 'public/assets/bioenergetics-berlin.jpg', '-o', 'public/assets/bioenergetics-berlin.webp'])
+
+execFileSync('cwebp', ['-quiet', '-q', '82', 'public/assets/harri.jpg', '-o', 'public/assets/harri.webp'])
+execFileSync('cwebp', ['-quiet', '-q', '82', 'public/assets/know-thyself.png', '-o', 'public/assets/know-thyself.webp'])
+console.log('Optimized public/assets/ images')

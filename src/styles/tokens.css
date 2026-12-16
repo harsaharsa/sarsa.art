@@ -1,0 +1,77 @@
+:root {
+  --gold: #ffd700;
+  --blue: #a1a8ff;
+  --paper: #f7f6eb;
+  --ink: #111;
+  --pad: clamp(22px, 4.4vw, 86px);
+  font: clamp(18px, 1.35vw, 25px)/1.38 Georgia, serif;
+  color: var(--ink);
+  background: white;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, dd, dl, blockquote, figure { margin: 0; }
+[hidden] { display: none !important; }
+.print-only { display: none; }
+
+a, button {
+  color: inherit;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
+a:hover, button:hover { opacity: .72; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  left: 1em;
+  top: -8em;
+  z-index: 5;
+  background: var(--ink);
+  color: white;
+  padding: 1em;
+}
+.skip:focus { top: 0; }
+
+.readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.label, .eyebrow {
+  font: 500 clamp(12px, .95vw, 16px)/1.38 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+
+.signature {
+  font: normal clamp(17px, 1.4vw, 27px)/1.2 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+.signature:hover { text-decoration: underline; }
+
+#motion {
+  min-width: 7em;
+  text-align: right;
+  font-size: .95em;
+}
+
+#mark { display: block; width: 100%; }
+#mark.ready { background-image: none; }
+#animation { display: block; width: 100%; height: 100%; }

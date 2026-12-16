@@ -1,0 +1,65 @@
+---
+import Player from './shared/Player.astro'
+import './styles/formation.css'
+
+interface Props {
+  title: string
+  description: string
+  path: string
+}
+
+const { title, description, path } = Astro.props
+const home = path === '/formation/'
+const url = new URL(path, Astro.site)
+const ogImage = new URL('/assets/og-formation.jpg', Astro.site)
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Harri Sakari Sarsa" />
+  <meta name="theme-color" content="#ffd700" />
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="/assets/favicon-formation.svg" />
+  {home && <link rel="preload" href="/assets/formation.svg" as="image" />}
+  <meta property="og:url" content={url} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="signature" href="/formation/">Sarsa Formation OÜ</a>
+    <nav aria-label="Main">
+      <a href="/formation/#work">Work</a>
+      <a href="/formation/#know-thyself">Know Thyself</a>
+      <a href="/formation/#company">Company</a>
+      <a href="/formation/contact/">Contact</a>
+    </nav>
+    {home && <button type="button" id="motion" hidden>Pause motion</button>}
+  </header>
+  <slot />
+  <footer>
+    <a class="signature" href="/formation/">Sarsa Formation OÜ</a>
+    <nav aria-label="Company information">
+      <a href="/formation/terms/">Terms</a>
+      <a href="/formation/privacy/">Privacy</a>
+      <a href="/formation/refunds/">Refunds</a>
+      <a href="/formation/contact/">Contact</a>
+    </nav>
+    <nav aria-label="Other sections">
+      <a href="/">Harri Sarsa</a>
+      <a href="/poetry/">Poetry</a>
+    </nav>
+  </footer>
+  {home && <Player logo="formation" />}
+</body>
+</html>

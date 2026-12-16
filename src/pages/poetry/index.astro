@@ -1,0 +1,48 @@
+---
+import Reader from '../../Reader.astro'
+import Mark from '../../shared/Mark.astro'
+import Verse from '../../Verse.astro'
+import { rows } from '../../poems/grid.mjs'
+import { bySlug } from '../../poems/collection.mjs'
+
+const photos: Record<string, [string, number]> = {
+  cowboy: ['A seated figure in a cowboy hat and spotted trousers.', 1266],
+  muscles: ['A dancer balances on one foot, an arm folded behind his head.', 1247],
+  wistful: ['A man turns toward the light, his arm raised.', 1138],
+  peacock: ['A figure in a patterned cap reclines on a wooden chair.', 1260],
+  holy: ['A silhouette at a bright window.', 1260],
+  sad: ['Portrait of a man in a fur hat and gold shirt.', 1260],
+  sploosh: ['A man in sunglasses holds a bottle in a tiled room.', 1260],
+  stare: ['A man in black sits against a peeling wall.', 1260],
+}
+
+type Cell = { kind: string; span: number; slug?: string; bg?: string; mode?: string; asset?: string }
+const grid: Cell[] = rows.flat()
+---
+<Reader title="Harri Sakari Sarsa · Poetry" path="/poetry/" description="Poems by Harri Sakari Sarsa about love, identity, spirituality and the dance floor." grid>
+  <h1 class="masthead"><span class="sr">Poetry by Harri Sakari Sarsa</span><Mark name="poetry" /></h1>
+  <div class="grid">
+    {grid.map((cell) => (
+      <div
+        class:list={['cell', cell.kind, cell.mode === 'wide' && 'wide', cell.mode === 'cover' && 'cover', cell.bg && 'painted']}
+        style={{ '--span': cell.span, backgroundColor: cell.bg }}
+      >
+        {cell.slug && <Verse poem={bySlug.get(cell.slug)!} />}
+        {cell.asset && (
+          <picture>
+            <source type="image/webp" srcset={`/images/${cell.asset}.webp`} />
+            <img
+              width="840"
+              height={photos[cell.asset][1]}
+              src={`/images/${cell.asset}.jpg`}
+              alt={photos[cell.asset][0]}
+              loading={cell.asset === 'muscles' ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchpriority={cell.asset === 'muscles' ? 'high' : 'auto'}
+            />
+          </picture>
+        )}
+      </div>
+    ))}
+  </div>
+</Reader>

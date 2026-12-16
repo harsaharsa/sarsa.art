@@ -2,18 +2,18 @@
   "name": "sarsa.art",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "dev": "node scripts/site.mjs dev",
-    "build": "node scripts/site.mjs build",
+    "dev": "astro dev",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
     "check": "astro check",
-    "test": "node --test scripts/collection.test.mjs && node brand/check-loop.mjs && node scripts/check-sites.mjs",
+    "test": "node --test scripts/collection.test.mjs && node brand/check-loop.mjs && node scripts/verify.mjs",
     "verify": "npm run check && npm run build && npm test",
-    "preview": "node scripts/site.mjs preview",
     "images": "node scripts/optimize-images.mjs",
-    "deploy:www": "node scripts/site.mjs deploy www",
-    "deploy:poetry": "node scripts/site.mjs deploy poetry",
-    "deploy:formation": "node scripts/site.mjs deploy formation"
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "astro": "7.3.5",
@@ -23,7 +23,6 @@
     "@astrojs/check": "0.9.10",
     "@types/node": "^24.0.0",
     "axe-core": "4.14.1",
-    "gh-pages": "^6.1.1",
     "puppeteer-core": "26.1.0",
     "typescript": "6.0.3"
   }

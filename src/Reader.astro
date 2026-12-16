@@ -1,46 +1,70 @@
 ---
-import {collection} from './poems/collection.mjs'
+import { collection } from './poems/collection.mjs'
 import PoemNav from './PoemNav.astro'
 import Player from './shared/Player.astro'
 import './reader.css'
-interface Props {title:string;description:string;path:string;grid?:boolean;poem?:boolean;lang?:string}
-const {title,description,path,grid=false,poem=false,lang='en'}=Astro.props
-const url=new URL(path,Astro.site)
-const image=new URL('/og-image.jpg',Astro.site)
-const schema={
- '@context':'https://schema.org','@type':poem?'CreativeWork':grid?'CollectionPage':'ContactPage',
- name:title,url,description,inLanguage:lang,
- author:{'@type':'Person',name:'Harri Sakari Sarsa',url:'https://www.sarsa.art/'},
- ...(grid?{hasPart:collection.map(p=>({'@type':'CreativeWork',name:p.title,inLanguage:p.lang,url:new URL('/'+p.slug+'/',Astro.site)}))}:{})
+
+interface Props {
+  title: string
+  description: string
+  path: string
+  grid?: boolean
+  poem?: boolean
+  lang?: string
+}
+
+const { title, description, path, grid = false, poem = false, lang = 'en' } = Astro.props
+const url = new URL(path, Astro.site)
+const image = new URL('/og-image.jpg', Astro.site)
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': poem ? 'CreativeWork' : grid ? 'CollectionPage' : 'ContactPage',
+  name: title,
+  url,
+  description,
+  inLanguage: lang,
+  author: { '@type': 'Person', name: 'Harri Sakari Sarsa', url: 'https://www.sarsa.art/' },
+  ...(grid
+    ? {
+        hasPart: collection.map((p) => ({
+          '@type': 'CreativeWork',
+          name: p.title,
+          inLanguage: p.lang,
+          url: new URL(`/poetry/${p.slug}/`, Astro.site),
+        })),
+      }
+    : {}),
 }
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <link rel="icon" href="/favicon.svg"/>
-  <link rel="canonical" href={url}/>
-  <meta name="author" content="Harri Sakari Sarsa"/>
-  <meta name="description" content={description}/>
-  <meta property="og:url" content={url}/>
-  <meta property="og:title" content={title}/>
-  <meta property="og:description" content={description}/>
-  <meta property="og:type" content={poem?'article':'website'}/>
-  <meta property="og:image" content={image}/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<','\\u003c')}></script>
-  {grid && <Player/>}
+  <link rel="icon" href="/assets/favicon-poetry.svg" />
+  <link rel="canonical" href={url} />
+  {grid && <link rel="preload" href="/assets/poetry.svg" as="image" />}
+  <meta name="author" content="Harri Sakari Sarsa" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#111111" />
+  <meta property="og:url" content={url} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={poem ? 'article' : 'website'} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}></script>
 </head>
 <body>
   <a lang="en" class="skip" href="#main">Skip to content</a>
-  <PoemNav {path} {grid}/>
-  <main id="main"><slot/></main>
+  <PoemNav {path} {grid} />
+  <main id="main"><slot /></main>
   <script>
     import './reader'
   </script>
+  {grid && <Player logo="poetry" />}
 </body>
 </html>

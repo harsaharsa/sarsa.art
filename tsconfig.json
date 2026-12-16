@@ -1,6 +1,9 @@
 {
-  "extends":"astro/tsconfigs/strict",
-  "include":[".astro/types.d.ts","src/**/*","personal/pages/**/*","formation/**/*.astro"],
-  "exclude":["**/dist","**/node_modules","**/.tmp"],
-  "compilerOptions":{"types":["node"],"checkJs":false}
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*"],
+  "exclude": ["**/dist", "**/node_modules", "**/.tmp"],
+  "compilerOptions": {
+    "types": ["node"],
+    "checkJs": false
+  }
 }

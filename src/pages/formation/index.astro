@@ -1,0 +1,65 @@
+---
+import FormationLayout from '../../FormationLayout.astro'
+import Mark from '../../shared/Mark.astro'
+import company from '../../data/company.json'
+---
+<FormationLayout path="/formation/" title="Sarsa Formation OÜ · Software, AI and product consulting" description={company.description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(company)}></script>
+  <main id="main">
+    <section class="pair intro">
+      <div class="gold panel">
+        <Mark name="formation" />
+        <div class="label">Tallinn, Estonia &nbsp; / &nbsp; 17290516</div>
+      </div>
+      <div class="panel">
+        <span class="label">The company</span>
+        <h1>Sarsa Formation OÜ</h1>
+        <p>Harri Sakari Sarsa’s company for software, AI and product consulting.</p>
+        <a href="/#work">Harri’s portfolio →</a>
+      </div>
+    </section>
+    <section id="work" class="pair">
+      <div class="panel paper">
+        <span class="label">Consulting &amp; speaking</span>
+        <h2>Work with Harri</h2>
+        <p>Bring a product decision your team keeps revisiting. Or invite Harri to speak about which decisions to hand to AI.</p>
+        <div class="links"><a href="/#consulting">Consulting →</a><a href="/#speaking">Speaking →</a></div>
+      </div>
+      <a class="photo" href="/">
+        <picture>
+          <source type="image/webp" srcset="/assets/harri.webp" />
+          <img src="/assets/harri.jpg" alt="Harri Sakari Sarsa" width="800" height="800" loading="lazy" decoding="async" />
+        </picture>
+      </a>
+    </section>
+    <section id="know-thyself" class="pair">
+      <a class="art" href="https://knowthyself.page/">
+        <picture>
+          <source type="image/webp" srcset="/assets/know-thyself.webp" />
+          <img width="1200" height="630" src="/assets/know-thyself.png" loading="lazy" decoding="async" alt="Visit Know Thyself" />
+        </picture>
+      </a>
+      <div class="panel blue">
+        <span class="label">AI &amp; philosophy</span>
+        <h2>Know Thyself</h2>
+        <p>What makes an AI feel present in a conversation? Harri has spent over 1,000 hours exploring that question through engineering and philosophy. Meet SANA and see what you notice about yourself.</p>
+        <a href="https://knowthyself.page/">Start a conversation ↗</a>
+      </div>
+    </section>
+    <section id="company" class="pair">
+      <div class="panel gold">
+        <span class="label">Company details</span>
+        <h2>Sarsa Formation OÜ</h2>
+        <a href="mailto:harri@sarsa.art">harri@sarsa.art ↗</a>
+      </div>
+      <div class="copy">
+        <dl>
+          <div><dt>Country</dt><dd>Estonia</dd></div>
+          <div><dt>Registry code</dt><dd>17290516</dd></div>
+          <div><dt>Office</dt><dd>Lõõtsa tn 1a, 11415 Tallinn, Estonia</dd></div>
+        </dl>
+        <a href="/formation/contact/">Contact and billing →</a>
+      </div>
+    </section>
+  </main>
+</FormationLayout>

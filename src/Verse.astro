@@ -1,12 +1,15 @@
 ---
-import {verseParts} from './poems/collection.mjs'
-interface Props { poem:{slug:string;title:string;stanzas:string[][];bg:string;lang:string}; single?:boolean }
-const {poem,single=false}=Astro.props
-const {slug,title,stanzas,bg}=poem
+import { verseParts } from './poems/collection.mjs'
+
+interface Props {
+  poem: { slug: string; title: string; stanzas: string[][]; bg: string; lang: string }
+  single?: boolean
+}
+
+const { poem, single = false } = Astro.props
+const { slug, title, stanzas, bg } = poem
 ---
-<article id={slug} lang={poem.lang} data-poem-slug={slug} aria-labelledby={'title-'+slug} tabindex="-1" style={{backgroundColor:bg,color:bg==='#000'?'white':'black'}}>
-  {single?<h1 id={'title-'+slug}>{title}</h1>:<h2 id={'title-'+slug}><a href={'/'+slug+'/'}>{title}</a></h2>}
-  {stanzas.map(verse=><div class="stanza">{verse.map(line=><p>{line?verseParts(line).map(({kind,text})=>
-    kind==='strong'?<strong>{text}</strong>:kind==='em'?<em>{text}</em>:text
-  ):<br/>}</p>)}</div>)}
+<article id={slug} lang={poem.lang} data-poem-slug={slug} aria-labelledby={`title-${slug}`} tabindex="-1" style={{ backgroundColor: bg, color: bg === '#000' ? 'white' : 'black' }}>
+  {single ? <h1 id={`title-${slug}`}>{title}</h1> : <h2 id={`title-${slug}`}><a href={`/poetry/${slug}/`}>{title}</a></h2>}
+  {stanzas.map((verse) => <div class="stanza">{verse.map((line) => <p>{line ? verseParts(line).map(({ kind, text }) => kind === 'strong' ? <strong>{text}</strong> : kind === 'em' ? <em>{text}</em> : text) : <br />}</p>)}</div>)}
 </article>

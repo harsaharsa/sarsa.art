@@ -1,4 +1,4 @@
-import {launch} from '../personal/browser.mjs'
+import {launch} from '../scripts/browser.mjs'
 import {readFileSync as read} from 'node:fs'
 import assert from 'node:assert/strict'
 

@@ -1,13 +1,18 @@
 ---
-import {collection,plainLine} from './poems/collection.mjs'
-interface Props {path:string;grid:boolean}
-const {path,grid}=Astro.props
-const n=collection.length
-const index=collection.findIndex(p=>path==='/'+p.slug+'/')
-const current=collection[index]
-const previous=collection[(index+n-1)%n]
-const next=collection[(index+1)%n]
-const number=(i:number)=>String(i+1).padStart(2,'0')
+import { collection, plainLine } from './poems/collection.mjs'
+
+interface Props {
+  path: string
+  grid: boolean
+}
+
+const { path, grid } = Astro.props
+const n = collection.length
+const index = collection.findIndex((p) => path === `/poetry/${p.slug}/`)
+const current = collection[index]
+const previous = collection[(index + n - 1) % n]
+const next = collection[(index + 1) % n]
+const number = (i: number) => String(i + 1).padStart(2, '0')
 ---
 <header lang="en">
   <nav aria-label="Poetry">
@@ -15,37 +20,50 @@ const number=(i:number)=>String(i+1).padStart(2,'0')
       <summary><span class="lines" aria-hidden="true"></span>Poems</summary>
       <div class="directory">
         <div class="directory-head">
-          <a class="collection" href="/">All {n} poems</a>
-          <input type="search" aria-label="Find a poem by title or first line" placeholder="Find a title or first line" hidden/>
+          <a class="collection" href="/poetry/">All {n} poems</a>
+          <input type="search" aria-label="Find a poem by title or first line" placeholder="Find a title or first line" hidden />
         </div>
         <ol>
-          {collection.map((p,i)=>
-            <li><a href={grid?'#'+p.slug:'/'+p.slug+'/'} aria-current={i===index?'page':undefined}>
-              <span class="number" aria-hidden="true">{number(i)}</span>
-              <span lang={p.lang}><span class="poem-name">{p.title}</span><span class="opening">{plainLine(p.stanzas[0][0])}</span></span>
-            </a></li>)}
+          {collection.map((p, i) => (
+            <li>
+              <a href={grid ? `#${p.slug}` : `/poetry/${p.slug}/`} aria-current={i === index ? 'page' : undefined}>
+                <span class="number" aria-hidden="true">{number(i)}</span>
+                <span lang={p.lang}>
+                  <span class="poem-name">{p.title}</span>
+                  <span class="opening">{plainLine(p.stanzas[0][0])}</span>
+                </span>
+              </a>
+            </li>
+          ))}
         </ol>
         <p role="status" hidden>No matching poems.</p>
         <div class="directory-foot">
-          <a href="https://www.sarsa.art/">Harri Sarsa ↗</a>
-          <a href="/contact/">Contact</a>
+          <a href="/">Harri Sarsa</a>
+          <a href="/poetry/contact/">Contact</a>
         </div>
       </div>
     </details>
     <div class="passage">
-      {!current && <a class="begin" href={grid?'#'+collection[0].slug:'/'}>{grid?'Start reading ↓':'All poems ↗'}</a>}
-      {(current||grid)&&<div class="turn" hidden={!current}>
-        <a class="prev" href={'/'+previous.slug+'/'} aria-label={'Previous poem, '+previous.title}>←</a>
-        <a class="position" href={current?'/#'+current.slug:'/'} aria-label={current?number(index)+' / '+n+' '+current.title+', find in the collection':undefined} title={current?'Find this poem in the collection':'Read this poem on its own'}>
-          <span class="number"><span class="ordinal">{number(index)}</span> / {n}</span>
-          <span class="title" lang={current?.lang}>{current?.title}</span>
-        </a>
-        <a class="next" href={'/'+next.slug+'/'} aria-label={'Next poem, '+next.title}>→</a>
-      </div>}
+      {!current && <a class="begin" href={grid ? `#${collection[0].slug}` : '/poetry/'}>{grid ? 'Start reading ↓' : 'All poems →'}</a>}
+      {(current || grid) && (
+        <div class="turn" hidden={!current}>
+          <a class="prev" href={`/poetry/${previous.slug}/`} aria-label={`Previous poem, ${previous.title}`}>←</a>
+          <a
+            class="position"
+            href={current ? `/poetry/#${current.slug}` : '/poetry/'}
+            aria-label={current ? `${number(index)} / ${n} ${current.title}, find in the collection` : undefined}
+            title={current ? 'Find this poem in the collection' : 'Read this poem on its own'}
+          >
+            <span class="number"><span class="ordinal">{number(index)}</span> / {n}</span>
+            <span class="title" lang={current?.lang}>{current?.title}</span>
+          </a>
+          <a class="next" href={`/poetry/${next.slug}/`} aria-label={`Next poem, ${next.title}`}>→</a>
+        </div>
+      )}
     </div>
     <div class="other">
-      <a href="https://www.sarsa.art/">Harri Sarsa ↗</a>
-      <a href="/contact/">Contact</a>
+      <a href="/">Harri Sarsa</a>
+      <a href="/poetry/contact/">Contact</a>
       {grid && <button id="motion" type="button" hidden>Pause motion</button>}
     </div>
   </nav>

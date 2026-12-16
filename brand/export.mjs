@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {closeLoop} from './loop.mjs'
 import {makePersonal} from './letters.mjs'
-import {launch} from '../personal/browser.mjs'
+import {launch} from '../scripts/browser.mjs'
 import assert from 'node:assert/strict'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const source=closeLoop(JSON.parse(readFileSync('../src/animations/logo_outlined.json','utf8')))
