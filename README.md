@@ -19,7 +19,7 @@ bun install --frozen-lockfile
 npm ci --prefix personal
 ```
 
-- **Personal site** — `npm run build --prefix personal` writes the site and one-page portfolio to `personal/dist/`. It prints the same HTML with a print stylesheet and checks its height. Run `npm test --prefix personal` for responsive layouts, accessibility, links and a real PDF download. Run `npm run preview --prefix personal` for a local server.
+- **Personal site** — `npm run build --prefix personal` writes the site and one-page portfolio to `personal/dist/`. It prints the same HTML with a print stylesheet and checks its height. Run `npm test --prefix personal` for responsive layouts, accessibility, links and a real PDF download. Run `npm run preview --prefix personal` for a local server. The same build produces a self-contained presentation in `personal/offline` with an embedded copy of the public PDF. Check it with `node personal/check-offline.mjs`.
 - **Poetry** — `bun run dev` starts Vite. Add a poem in `src/poems/txt/<slug>.txt` with its title first, blank lines between stanzas and a literal `<br>` on a line for an internal break. Place its slug in `src/poetryGridStructure.ts`. The generated `src/poems/poems.ts` stays out of Git. Run `bun run test`, `bun run lint`, `bun run build` and `(cd personal && node check-poems.mjs)`. The build emits direct routes as well as the hash-based reader. Rebuild the personal site when changing slugs so its old links stay valid.
 - **Company** — static HTML and CSS. Edit only public files in `formation/`. Preview via `python3 -m http.server 4180 --bind 127.0.0.1 --directory formation`.
 
@@ -35,7 +35,7 @@ npm run deploy:formation
 
 Verify after publication with `(cd personal && node verify.mjs https://www.sarsa.art && node check-poems.mjs https://poetry.sarsa.art)` and compare the five company pages and stylesheet with the files in `formation/`. Never upload the repository root, private proposals or environment files. For a rollback, republish the relevant folder from a known good revision or select its previous deployment on the host.
 
-The portfolio presents Muoto as a product in development. Its own code and the existing Spec Ops offer remain in the separate muoto.xyz repository. The website code retains its MIT license. Photographs, poems, personal marks and trademarks are separate from that license.
+The [brand directory](brand/) contains the original motion adaptation, the shared styles and identity exports. The personal site uses the checked-in Lottie composition and still, with a local copy of the SVG player bundled during the build. The website code retains its MIT license. Photographs, poems, personal marks and trademarks are separate from that license.
 
 ## Domain migration
 

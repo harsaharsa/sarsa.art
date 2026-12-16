@@ -6,50 +6,43 @@
   <title>Harri Sakari Sarsa · AI &amp; product consultant and speaker</title>
   <meta name="description" content="I help teams decide what to build with AI, fix products that get stuck and hand over working software. Former CPO at AppGyver and ASILAB. Based in Berlin.">
   <meta name="author" content="Harri Sakari Sarsa">
-  <meta name="theme-color" content="#f8f3e8">
+  <meta name="theme-color" content="#a1a8ff">
   <meta property="og:title" content="Harri Sakari Sarsa · AI, product and speaking">
   <meta property="og:description" content="Selected work, consulting and talks. Former Chief Product Officer at AppGyver and ASILAB.">
   <meta property="og:type" content="profile">
   <meta property="og:image" content="https://www.sarsa.art/assets/harri.jpg">
   <link rel="canonical" href="https://www.sarsa.art/">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="preload" href="assets/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/personal.svg" as="image">
+  <script defer src="assets/lottie_light.min.js"></script>
+  <script defer src="logo.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="poem-links.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap">
-    <a href="#top" class="signature" aria-label="Harri Sakari Sarsa, home">
-      <svg viewBox="0 0 42 17" fill="currentColor" aria-hidden="true">
-        <path d="M18 5 q3 -2.5 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M3 2 h12 a3 3 0 0 1 3 3 v3 a7 7 0 0 1 -7 7 h-4 a7 7 0 0 1 -7 -7 v-3 a3 3 0 0 1 3 -3 zM27 2 h12 a3 3 0 0 1 3 3 v3 a7 7 0 0 1 -7 7 h-4 a7 7 0 0 1 -7 -7 v-3 a3 3 0 0 1 3 -3 z"/>
-        <path d="M4 5 l2.4 1.9 M7.6 5 l1.3 1" fill="none" stroke="var(--paper)" stroke-linecap="round"/>
-      </svg>
-    </a>
+  <header class="mast">
+    <a href="#top" class="signature">Harri Sakari Sarsa</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a href="#consulting">Consulting</a>
       <a href="#speaking">Speaking</a>
       <a href="https://poetry.sarsa.art/">Poetry <span aria-hidden="true">↗</span></a>
     </nav>
+    <button id="motion" type="button" hidden>Pause motion</button>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="name">
-      <div class="intro">
-        <p class="label">AI &amp; product consultant <span>·</span> Speaker</p>
-        <h1 id="name">Harri Sakari<br> Sarsa</h1>
-        <p class="promise">I solve the problem your team is stuck with, and leave a system they can run.</p>
-        <p class="career">Former Chief Product Officer at AppGyver and ASILAB. Based in Berlin.</p>
-        <div class="actions">
-          <a class="button" href="#consulting">Work with me <span aria-hidden="true">↓</span></a>
-          <a href="#speaking">Invite me to speak <span aria-hidden="true">↓</span></a>
-        </div>
+    <section class="hero" aria-labelledby="name">
+      <div class="panel iris">
+        <h1 id="name"><span class="readable">Harri Sakari Sarsa</span><span id="mark" aria-hidden="true"><span id="animation"></span></span></h1>
+        <p>I solve the problem your team is stuck with, and leave a system they can run.</p>
       </div>
-      <picture>
-        <img src="assets/harri.jpg" width="800" height="800" alt="Black and white portrait of Harri Sakari Sarsa" fetchpriority="high">
-      </picture>
+      <img class="portrait" src="assets/harri.jpg" width="800" height="800" alt="Black and white portrait of Harri Sakari Sarsa" fetchpriority="high">
     </section>
+    <div class="persona">
+      <p>AI &amp; product consultant. Speaker. Based in Berlin. <br>Former CPO at AppGyver and ASILAB.</p>
+      <div><a href="#consulting">Work with me ↓</a><a href="#speaking">Invite me to speak ↓</a></div>
+    </div>
     <section class="wrap work" id="work" aria-labelledby="work-title">
       <div class="section-title">
         <h2 id="work-title">Selected work</h2>
@@ -66,15 +59,16 @@
           <a class="more" href="https://news.sap.com/australia/2021/02/18/sap-acquires-no-code-development-pioneer-appgyver/">SAP’s acquisition of AppGyver ↗</a>
         </div>
       </article>
-      <article>
-        <div class="project"><p class="label">02 &nbsp; / &nbsp; AI &amp; publishing</p><h3>Muoto Studio</h3></div>
+      <article id="know-thyself">
+        <div class="project">
+          <p class="label">02 &nbsp; / &nbsp; Conversational AI</p><h3 class="readable">Know Thyself</h3>
+          <a class="artwork" href="https://knowthyself.page/"><img src="assets/know-thyself.png" width="1200" height="630" alt="Visit Know Thyself" loading="lazy"></a>
+        </div>
         <div>
-          <p>You approve a script. An editor changes a line. Who approved the new version?</p>
-          <p>I’m building Muoto, a studio for creating and publishing work with AI. I tied each approval to the exact version reviewed. After an edit, the old sign-off stays on record and the new draft asks for review.</p>
-          <details class="example">
-            <summary>See an example</summary>
-            <div class="revision"><span>Approved</span><p>Doors open at seven.</p><span>Edited since approval</span><p>Doors open at <em>six.</em></p></div>
-          </details>
+          <span class="label screen-label">02 &nbsp; / &nbsp; Conversational AI</span>
+          <p>Why ask for an email address before someone knows whether the conversation is worth keeping?</p>
+          <p>I built Know Thyself around a conversation with SANA. You can start on the front page, see how it responds to your own words and correct it if it gets you wrong. You decide later whether to save the conversation.</p>
+          <a class="more" href="https://knowthyself.page/">Try knowthyself.page ↗</a>
         </div>
       </article>
       <article>
@@ -108,11 +102,11 @@
         <details open><summary>Should this be AI?</summary>
           <p>Bring a feature idea. We’ll work out which parts need a model, which need a rule, and which deserve a human decision.</p>
         </details>
-        <details><summary>Who approved this sentence?</summary>
-          <p>A live editing exercise. We change one line in a signed-off draft and trace what it takes to let an AI help without losing track of who said yes.</p>
+        <details><summary>Can an AI listen?</summary>
+          <p>How should an AI respond when it misunderstands you? We’ll use Know Thyself to explore how to design a conversation that leaves room for a correction.</p>
         </details>
         <details><summary>What no-code taught me about AI</summary>
-          <p>From AppGyver to Muoto, the hardest design choice keeps coming back. When software does more for us, how do we keep the result easy to understand and change?</p>
+          <p>At AppGyver, we let people build apps visually. What can that teach us about giving people control over software that an AI generates?</p>
         </details>
         <p class="small">Send the date, audience, format and location. I’ll reply with availability and a fee.</p>
         <a class="button" href="mailto:harri@sarsa.art?subject=Speaking%20invitation&amp;body=Event%20and%20date%3A%0A%0AAudience%3A%0A%0ATopic%20and%20format%3A%0A%0ACity%20or%20online%3A%0A%0ABudget%3A%0A">Invite me to speak <span aria-hidden="true">↗</span></a>
@@ -135,5 +129,6 @@
     <a href="https://www.linkedin.com/in/harsa/">LinkedIn ↗</a>
     <a href="https://formation.sarsa.art/contact.html">Sarsa Formation OÜ</a>
   </footer>
+  <script type="application/json" id="logo-data"><!-- personal.json --></script>
 </body>
 </html>

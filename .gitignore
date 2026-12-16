@@ -27,3 +27,6 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+/personal/offline/
+/brand/logos/*-motion.svg

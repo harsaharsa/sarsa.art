@@ -1,4 +1,4 @@
-import { copyFileSync, cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { readFileSync, copyFileSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { serve } from './preview.mjs'
 import { launch } from './browser.mjs'
 import assert from 'node:assert/strict'
@@ -11,8 +11,17 @@ const reserved = ['contact','work','portfolio','consulting','speaking','top','ma
 assert.ok(!slugs.some(s=>reserved.includes(s)))
 rmSync('dist',{recursive:true,force:true})
 mkdirSync('dist')
-cpSync('assets','dist/assets',{recursive:true})
-for (const file of ['index.html','style.css']) copyFileSync(file, 'dist/'+file)
+mkdirSync('dist/assets')
+for(const name of ['harri.jpg','know-thyself.png','favicon.svg']) copyFileSync('assets/'+name,'dist/assets/'+name)
+const read=path=>readFileSync(path,'utf8')
+const data=read('../brand/logos/personal.json')
+assert.ok(!data.includes('</script'))
+writeFileSync('dist/index.html',read('index.html').replace('<!-- personal.json -->',()=>data))
+writeFileSync('dist/style.css',read('../brand/identity.css')+'\n'+read('style.css'))
+copyFileSync('logo.js','dist/logo.js')
+copyFileSync('../brand/logos/personal.svg','dist/assets/personal.svg')
+copyFileSync('../node_modules/lottie-web/build/player/lottie_light.min.js','dist/assets/lottie_light.min.js')
+copyFileSync('../node_modules/lottie-web/LICENSE.md','dist/assets/lottie-LICENSE.txt')
 writeFileSync('dist/.nojekyll','')
 writeFileSync('dist/CNAME','www.sarsa.art\n')
 writeFileSync('dist/poem-links.js',`// Forward only known poem titles. The new navigation uses ordinary fragment links.
@@ -43,3 +52,6 @@ try {
   assert.ok(metrics[0]<=1123 && metrics[1]<=794,'Portfolio must fit on one A4 page')
   await page.pdf({path:'dist/Harri-Sakari-Sarsa-Portfolio.pdf',format:'A4',preferCSSPageSize:true,printBackground:true,tagged:true})
 } finally {await browser.close();server.close()}
+
+const {makeOffline} = await import('./offline.mjs')
+makeOffline()
