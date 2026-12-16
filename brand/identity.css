@@ -70,3 +70,7 @@ section{scroll-margin-top:52px}
 .artwork,.artwork img{display:block;width:100%;height:auto}
 .artwork:hover{opacity:1}
 .artwork:focus-visible{outline:3px solid white;outline-offset:-6px}
+
+#berlin .artwork{margin-top:1.75em;max-width:31rem}
+#berlin .artwork:focus-visible{outline:2px solid #111;outline-offset:4px}
+@media screen and (min-width:701px){#berlin>div+div{align-self:center}}

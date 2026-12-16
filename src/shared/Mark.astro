@@ -1,0 +1,6 @@
+---
+interface Props {name: 'personal'|'poetry'|'formation'}
+const {name}=Astro.props
+const viewbox = {formation:'181 302 700 350',personal:'163 133 768 418',poetry:'0 0 1080 700'}[name]
+---
+<span id="mark" aria-hidden="true"><span id="animation" data-viewbox={viewbox}></span></span>

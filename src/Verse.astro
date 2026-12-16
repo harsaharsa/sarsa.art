@@ -1,0 +1,9 @@
+---
+interface Props { poem:{slug:string;title:string;stanzas:string[][];bg:string}; single?:boolean }
+const {poem,single=false}=Astro.props
+const {slug,title,stanzas,bg}=poem
+---
+<article id={slug} data-poem-slug={slug} aria-labelledby={'title-'+slug} tabindex="-1" style={{backgroundColor:bg,color:bg==='#000'?'white':'black'}}>
+  {single?<h1 id={'title-'+slug}>{title}</h1>:<h2 id={'title-'+slug}><a href={'/'+slug+'/'}>{title}</a></h2>}
+  {stanzas.map(verse=><div class="stanza">{verse.map(line=><p>{line||<br/>}</p>)}</div>)}
+</article>

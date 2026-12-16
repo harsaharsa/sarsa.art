@@ -1,42 +1,51 @@
-# sarsa.art
+# Sarsa sites
 
-One source repository for Harri Sakari Sarsa’s sites. The hostnames have separate build outputs. Publishing one does not replace the others.
+One Astro project builds three static sites from this repository. The shared animation components are in `src/shared/`. Each host has its own pages and output. A release only uploads that host’s output.
 
-| Address | Files to edit | Publication target |
-| --- | --- | --- |
-| [www.sarsa.art](https://www.sarsa.art/) | `personal/index.html`, `personal/style.css`, `personal/assets/` | GitHub Pages from this repo’s `gh-pages` branch |
-| [poetry.sarsa.art](https://poetry.sarsa.art/) | `src/`, `public/`, `index.html` at the repository root | Cloudflare Pages project `sarsa-art-poetry` |
-| [formation.sarsa.art](https://formation.sarsa.art/) | `formation/` | Cloudflare Pages project `sarsa-art-formation` |
+| Host | Edit | Output | Deployment |
+| --- | --- | --- | --- |
+| [poetry.sarsa.art](https://poetry.sarsa.art/) | `src/pages/`, `src/poems/`, `src/reader.css`, `public/` | `dist/poetry/` | Cloudflare Pages · sarsa-art-poetry |
+| [formation.sarsa.art](https://formation.sarsa.art/) | `formation/pages/`, `formation/Layout.astro`, `formation/formation.css` | `dist/formation/` | Cloudflare Pages · sarsa-art-formation |
+| [www.sarsa.art](https://www.sarsa.art/) | `personal/pages/`, `personal/style.css`, `personal/assets/`, `brand/identity.css` | `personal/dist/` | GitHub Pages · gh-pages branch |
 
-The apex points to GitHub Pages with `www.sarsa.art` as the primary domain. Keep the two Cloudflare subdomain CNAMEs pointing to their corresponding `.pages.dev` hosts. The former standalone repositories are historical copies.
+## Run and verify
 
-## Develop and check
-
-Use Node 24, Bun and Chrome. Set `CHROME_PATH` outside a standard macOS installation. From the repository root, install once.
+Use Node 24, npm and Chrome. Set `CHROME_PATH` to the browser executable outside a standard macOS installation. Run these commands from the repository root.
 
 ```sh
-bun install --frozen-lockfile
-npm ci --prefix personal
+npm ci
+npm run dev -- poetry
+npm run dev -- formation
+npm run dev -- www
 ```
 
-- **Personal site** — `npm run build --prefix personal` writes the site and one-page portfolio to `personal/dist/`. It prints the same HTML with a print stylesheet and checks its height. Run `npm test --prefix personal` for responsive layouts, accessibility, links and a real PDF download. Run `npm run preview --prefix personal` for a local server. The same build produces a self-contained presentation in `personal/offline` with an embedded copy of the public PDF. Check it with `node personal/check-offline.mjs`.
-- **Poetry** — `bun run dev` starts Vite. Add a poem in `src/poems/txt/<slug>.txt` with its title first, blank lines between stanzas and a literal `<br>` on a line for an internal break. Place its slug in `src/poetryGridStructure.ts`. The generated `src/poems/poems.ts` stays out of Git. Run `bun run test`, `bun run lint`, `bun run build` and `(cd personal && node check-poems.mjs)`. The build emits direct routes as well as the hash-based reader. Rebuild the personal site when changing slugs so its old links stay valid.
-- **Company** — static HTML and CSS. Edit only public files in `formation/`. Preview via `python3 -m http.server 4180 --bind 127.0.0.1 --directory formation`.
+Choose one dev command at a time. Use `npm run build` for all three sites, or add `-- formation` or another site name to build just one. After building, `npm run preview -- formation` serves the local output. Files under `.generated/` are disposable build inputs.
 
-## Release a site
+`npm run verify` runs Astro checks, builds every site, runs collection and letterform tests, then checks the rendered sites in Chrome. It covers the static poem pages without JavaScript, links, keyboard controls, responsive layouts, automated accessibility checks, motion preferences and the portfolio PDF download. The GitHub workflow runs these checks without publishing.
 
-Push reviewed source to this repository. Releases are explicit. Run the matching command from the root with an authenticated GitHub or Cloudflare CLI. The Cloudflare commands use Wrangler 4.145.0 in Pages mode. The `--force` option keeps that version on Pages instead of delegating the upload to Workers.
+## Editing
+
+- **Poetry.** Write `src/poems/txt/<slug>.txt` with its title first, blank lines separating stanzas, and a literal `<br>` line for an internal break. Place its slug once in `src/poems/grid.mjs`. Each wide row spans four columns. The reader, index, individual pages and sitemap use the same source. Keep existing slugs stable. Rebuild and publish www when you change the list so legacy paths and hashes follow the collection.
+- **Formation.** The home page preserves links to Chora, access and company information. Contact, privacy, terms and refunds have separate sources. Their HTML paths also work through Cloudflare Pages. The organisation data lives in `formation/company.json`.
+- **Portfolio.** One Astro page is also the print source for `personal/dist/Harri-Sakari-Sarsa-Portfolio.pdf`. The build writes a self-contained HTML copy with that PDF embedded to `personal/offline/`. Keep client-specific proposals outside these outputs.
+- **Logos.** The poetry composition is `src/animations/logo_outlined.json`. Refer to the [brand instructions](brand/) to regenerate the two related Lottie files, stills, motion SVGs and presentation kit.
+
+## Publish and check
+
+Push reviewed source first. Select the corresponding command below with an authenticated GitHub or Cloudflare CLI. Each command rebuilds and tests just its site before uploading it. Keep the two Cloudflare CNAMEs and the apex redirect to www. The original standalone poetry and company repositories are archived with Pages disabled.
 
 ```sh
-npm run deploy:www
-npm run deploy:poetry
 npm run deploy:formation
+npm run deploy:poetry
+npm run deploy:www
 ```
 
-Verify after publication with `(cd personal && node verify.mjs https://www.sarsa.art && node check-poems.mjs https://poetry.sarsa.art)` and compare the five company pages and stylesheet with the files in `formation/`. Never upload the repository root, private proposals or environment files. For a rollback, republish the relevant folder from a known good revision or select its previous deployment on the host.
+After the releases finish, run the matching check on the same machine and build. The www check compares the PDF bytes and follows legacy links to the live reader.
 
-The [brand directory](brand/) contains the original motion adaptation, the shared styles and identity exports. The personal site uses the checked-in Lottie composition and still, with a local copy of the SVG player bundled during the build. The website code retains its MIT license. Photographs, poems, personal marks and trademarks are separate from that license.
+```sh
+node scripts/check-sites.mjs formation --live
+node scripts/check-sites.mjs poetry --live
+node scripts/check-sites.mjs www --live
+```
 
-## Domain migration
-
-Both [formation.sarsa.art](https://github.com/harsaharsa/formation.sarsa.art) and [poetry.sarsa.art](https://github.com/harsaharsa/poetry.sarsa.art) are archived repositories. Their former GitHub Pages deployments are disabled. The two Cloudflare projects above serve the subdomains from this source tree. The personal site handles old poem paths and hash links. After publishing, run `(cd personal && node check-redirects.mjs)` to check the generated paths and follow sample links through to the poems and contact page.
+For a rollback, promote the previous deployment on the host or publish the appropriate build from a known good commit. Never deploy the repository root. Photography, poems and visual marks remain separate from the website code license.

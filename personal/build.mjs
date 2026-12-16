@@ -1,4 +1,4 @@
-import { readFileSync, copyFileSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { serve } from './preview.mjs'
 import { launch } from './browser.mjs'
 import assert from 'node:assert/strict'
@@ -9,33 +9,12 @@ const slugs = readdirSync('../src/poems/txt').filter(f=>f.endsWith('.txt')).map(
 assert.ok(slugs.length && slugs.every(s=>/^[a-z0-9-]+$/.test(s)))
 const reserved = ['contact','work','portfolio','consulting','speaking','top','main']
 assert.ok(!slugs.some(s=>reserved.includes(s)))
-rmSync('dist',{recursive:true,force:true})
-mkdirSync('dist')
-mkdirSync('dist/assets')
-for(const name of ['harri.jpg','know-thyself.png','favicon.svg']) copyFileSync('assets/'+name,'dist/assets/'+name)
-const read=path=>readFileSync(path,'utf8')
-const data=read('../brand/logos/personal.json')
-assert.ok(!data.includes('</script'))
-writeFileSync('dist/index.html',read('index.html').replace('<!-- personal.json -->',()=>data))
-writeFileSync('dist/style.css',read('../brand/identity.css')+'\n'+read('style.css'))
-copyFileSync('logo.js','dist/logo.js')
-copyFileSync('../brand/logos/personal.svg','dist/assets/personal.svg')
-copyFileSync('../node_modules/lottie-web/build/player/lottie_light.min.js','dist/assets/lottie_light.min.js')
-copyFileSync('../node_modules/lottie-web/LICENSE.md','dist/assets/lottie-LICENSE.txt')
 writeFileSync('dist/.nojekyll','')
 writeFileSync('dist/CNAME','www.sarsa.art\n')
-writeFileSync('dist/poem-links.js',`// Forward only known poem titles. The new navigation uses ordinary fragment links.
-function followPoem() {
-  const title = location.hash.slice(1)
-  if (${JSON.stringify(slugs)}.includes(title)) location.replace('https://poetry.sarsa.art/#' + title)
-}
-followPoem()
-window.addEventListener('hashchange', followPoem)
-`)
 const redirects = Object.fromEntries(slugs.map(s=>[s,'https://poetry.sarsa.art/#'+s]))
 Object.assign(redirects, {contact:'https://poetry.sarsa.art/contact/', poetry:'https://poetry.sarsa.art/', work:'/#work',portfolio:'/#work',speaking:'/#speaking',consulting:'/#consulting'})
 for (const [slug,url] of Object.entries(redirects)) {
-  mkdirSync('dist/'+slug)
+  mkdirSync('dist/'+slug,{recursive:true})
   writeFileSync('dist/'+slug+'/index.html',`<!doctype html><html lang="en"><meta charset="utf-8"><title>Harri Sakari Sarsa</title><link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0;url=${url}"><a href="${url}">Continue to ${slug.replaceAll('-',' ')}</a></html>`)
 }
 writeFileSync('dist/404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title><link rel="stylesheet" href="/style.css"><main class="wrap"><h2>Page not found</h2><p><a href="/">Harri Sakari Sarsa</a> · <a href="https://poetry.sarsa.art/">Poetry</a></p></main></html>')

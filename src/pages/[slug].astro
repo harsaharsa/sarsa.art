@@ -1,0 +1,22 @@
+---
+import Reader from '../Reader.astro'
+import Verse from '../Verse.astro'
+import {collection} from '../poems/collection.mjs'
+export function getStaticPaths(){
+ return collection.map((poem,i)=>({params:{slug:poem.slug},props:{
+  poem,previous:collection.at(i-1)!,next:collection[(i+1)%collection.length]
+ }}))
+}
+const {poem,previous,next}=Astro.props
+const description=poem.stanzas[0].join(' · ').slice(0,160)
+---
+<Reader title={poem.title+' · Harri Sakari Sarsa'} path={'/'+poem.slug+'/'} description={description} poem>
+  <div class="single" style={{'--field':poem.bg}}>
+    <Verse poem={poem} single/>
+    <nav aria-label="Read more">
+      <a rel="prev" href={'/'+previous.slug+'/'}>← {previous.title}</a>
+      <a href={'/#'+poem.slug}>In the collection</a>
+      <a rel="next" href={'/'+next.slug+'/'}>{next.title} →</a>
+    </nav>
+  </div>
+</Reader>

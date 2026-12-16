@@ -1,42 +1,30 @@
 {
   "name": "sarsa.art",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
+  "engines": {"node": ">=24"},
   "scripts": {
-    "dev": "node scripts/generate-poems.mjs && vite",
-    "build": "node scripts/generate-poems.mjs && tsc -b && vite build && node scripts/poem-pages.mjs",
-    "poems": "node scripts/generate-poems.mjs",
+    "dev": "node scripts/site.mjs dev",
+    "build": "node scripts/site.mjs build",
+    "check": "astro check",
+    "test": "node --test scripts/collection.test.mjs && node scripts/check-sites.mjs",
+    "verify": "npm run check && npm run build && npm test",
+    "preview": "node scripts/site.mjs preview",
     "images": "node scripts/optimize-images.mjs",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "test": "node scripts/generate-poems.mjs && vitest run",
-    "typecheck": "node scripts/generate-poems.mjs && tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
-    "preview": "vite preview",
-    "deploy:www": "npm run build --prefix personal && npm test --prefix personal && gh-pages -d personal/dist --dotfiles --cname www.sarsa.art",
-    "deploy:poetry": "npm test && npm run build && (cd personal && node check-poems.mjs) && npx --yes wrangler@4.145.0 pages deploy dist --project-name sarsa-art-poetry --branch main --force",
-    "deploy:formation": "npx --yes wrangler@4.145.0 pages deploy formation --project-name sarsa-art-formation --branch main --force"
+    "deploy:www": "node scripts/site.mjs deploy www",
+    "deploy:poetry": "node scripts/site.mjs deploy poetry",
+    "deploy:formation": "node scripts/site.mjs deploy formation"
   },
   "dependencies": {
-    "lottie-react": "^2.4.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.27.0"
+    "astro": "7.3.5",
+    "lottie-web": "5.12.2"
   },
   "devDependencies": {
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
-    "@typescript-eslint/eslint-plugin": "^7.15.0",
-    "@typescript-eslint/parser": "^7.15.0",
-    "@vitejs/plugin-react": "^4.3.1",
-    "autoprefixer": "^10.4.20",
-    "eslint": "^8.57.0",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "eslint-plugin-react-refresh": "^0.4.7",
+    "@astrojs/check": "0.9.10",
+    "@types/node": "^24.0.0",
+    "axe-core": "4.14.1",
     "gh-pages": "^6.1.1",
-    "postcss": "^8.4.41",
-    "tailwindcss": "^3.4.10",
-    "typescript": "^5.2.2",
-    "vite": "^5.3.4",
-    "vitest": "^3.2.4"
+    "puppeteer-core": "26.1.0",
+    "typescript": "6.0.3"
   }
 }

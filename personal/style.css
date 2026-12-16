@@ -34,22 +34,22 @@ summary{padding-block:.15em}
  body{min-height:296.6mm;display:flex;flex-direction:column}
  #know-thyself .screen-label,.skip,.mast nav,#motion,.persona div,.download,.band,#speaking,.verse,.artwork,#animation{display:none!important}
  .print-only{display:block}
- .mast{display:flex;padding:0 var(--pad);min-height:52px}
+ .mast{display:flex;padding:0 var(--pad);min-height:48px}
  .mast .signature{font-size:19px;padding:0}
- .hero{grid-template-columns:1fr 245px}
- .hero .panel{padding:18px var(--pad);gap:10px}
- #mark,#mark.ready{background-image:url(assets/personal.svg);width:245px}
+ .hero{grid-template-columns:1fr 224px}
+ .hero .panel{padding:14px var(--pad);gap:10px}
+ #mark,#mark.ready{background-image:url(assets/personal.svg);width:220px}
  .panel p:not(.tiny){font-size:22px;max-width:21em}
- .portrait{height:245px;aspect-ratio:1}
- .persona{padding:16px var(--pad)}
+ .portrait{height:224px;aspect-ratio:1}
+ .persona{padding:13px var(--pad)}
  .persona p{font-size:18px;line-height:1.25}
  .persona br{display:none}
  .persona br::after{content:" "}
  .section-title{padding:12px var(--pad)}
  h2{font-size:29px;letter-spacing:-.03em}
  article{grid-template-columns:32% 68%}
- article>div, #know-thyself .project{padding:18px 24px 18px var(--pad)}
- article>div+div{padding:18px var(--pad) 18px 24px}
+ article>div, #know-thyself .project{padding:15px 24px 15px var(--pad)}
+ article>div+div{padding:15px var(--pad) 15px 24px}
  #know-thyself .project{display:block;background:white}
  #know-thyself .label{display:block}
  .readable{position:static;width:auto;height:auto;white-space:normal;clip-path:none}
@@ -61,5 +61,5 @@ summary{padding-block:.15em}
  .more,.links a{margin-top:8px;font-size:12px}
  section.print-only{padding:18px var(--pad);border-top:1px solid}
  .print-only h2{font-size:25px;margin-bottom:8px}
- footer{margin-top:auto;border-top:1px solid;padding:16px var(--pad);font-size:13px}
+ footer{margin-top:auto;border-top:1px solid;padding:13px var(--pad);font-size:13px}
 }

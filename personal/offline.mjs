@@ -14,6 +14,7 @@ export function makeOffline(){
     .replace('<script src="poem-links.js"></script>','')
     .replace('src="assets/lottie_light.min.js"',()=> 'src="'+data('assets/lottie_light.min.js','application/javascript')+'"')
     .replace('src="logo.js"',()=> 'src="'+data('logo.js','application/javascript')+'"')
+    .replace('src="assets/bioenergetics-berlin.jpg"',()=> 'src="'+data('assets/bioenergetics-berlin.jpg','image/jpeg')+'"')
     .replace('src="assets/harri.jpg"',()=> 'src="'+data('assets/harri.jpg','image/jpeg')+'"')
     .replace('src="assets/know-thyself.png"',()=> 'src="'+data('assets/know-thyself.png','image/png')+'"')
     .replace('href="'+pdf+'" download',()=> 'href="'+data(pdf,'application/pdf')+'" download="'+pdf+'"')

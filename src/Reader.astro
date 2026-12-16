@@ -1,0 +1,58 @@
+---
+import {collection} from './poems/collection.mjs'
+import Player from './shared/Player.astro'
+import './reader.css'
+interface Props {title:string;description:string;path:string;grid?:boolean;poem?:boolean}
+const {title,description,path,grid=false,poem=false}=Astro.props
+const url=new URL(path,Astro.site)
+const image=new URL('/og-image.jpg',Astro.site)
+const schema={
+ '@context':'https://schema.org','@type':poem?'CreativeWork':grid?'CollectionPage':'ContactPage',
+ name:title,url,description,inLanguage:'en',
+ author:{'@type':'Person',name:'Harri Sakari Sarsa',url:'https://www.sarsa.art/'},
+ ...(grid?{hasPart:collection.map(p=>({'@type':'CreativeWork',name:p.title,url:new URL('/'+p.slug+'/',Astro.site)}))}:{})
+}
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <link rel="icon" href="/favicon.svg"/>
+  <link rel="canonical" href={url}/>
+  <meta name="author" content="Harri Sakari Sarsa"/>
+  <meta name="description" content={description}/>
+  <meta property="og:url" content={url}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:type" content={poem?'article':'website'}/>
+  <meta property="og:image" content={image}/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<','\\u003c')}></script>
+  {grid && <Player/>}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Poetry">
+      <details id="contents">
+        <summary>Poems</summary>
+        <ol>
+          <li><a href="/">All poems</a></li>
+          {collection.map(entry=><li><a href={grid?'#'+entry.slug:'/'+entry.slug+'/'} aria-current={path==='/'+entry.slug+'/'?'page':undefined}>{entry.title}</a></li>)}
+        </ol>
+      </details>
+      <a href="https://www.sarsa.art/">Harri Sarsa</a>
+      {grid && <button id="motion" type="button" hidden>Pause motion</button>}
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main id="main"><slot/></main>
+  <script>
+    import './reader'
+  </script>
+</body>
+</html>

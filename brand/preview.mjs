@@ -5,11 +5,12 @@ const mark=(id)=>read('logos/'+id+'-motion.svg','utf8')
 const url='https://www.sarsa.art/'
 const photo=read('../personal/assets/harri.jpg').toString('base64')
 const project=read('../personal/assets/know-thyself.png').toString('base64')
+const berlin=read('../personal/assets/bioenergetics-berlin.jpg').toString('base64')
 const style=read('identity.css','utf8')
-const person=read('../personal/index.html','utf8')
+const person=read('../personal/pages/index.astro','utf8')
 const text=(a,b)=>person.slice(person.indexOf(a),person.indexOf(b,person.indexOf(a)))
 const sections=text('    <section class="wrap work"','    <section class="print-only"').replace('href="Harri-Sakari-Sarsa-Portfolio.pdf"','href="'+url+'Harri-Sakari-Sarsa-Portfolio.pdf"')
-const footer=text('  <footer','  <script type=')
+const footer=text('  <footer','</body>')
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Sarsa · Identity studies</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><style>${style}</style></head>
 <body>
@@ -29,7 +30,7 @@ const html=`<!DOCTYPE html>
     <img class="portrait" src="data:image/jpeg;base64,${photo}" alt="Harri Sakari Sarsa">
   </section>
   <div class="persona"><p>AI &amp; product consultant. Speaker. Based in Berlin.<br>Former CPO at AppGyver and ASILAB.</p><div><a href="#consulting">Work with me ↓</a><a href="#speaking">Invite me to speak ↓</a></div></div>
-  ${sections.replace('src="assets/know-thyself.png"','src="data:image/png;base64,'+project+'"')}
+  ${sections.replace('src="assets/know-thyself.png"','src="data:image/png;base64,'+project+'"').replace('src="assets/bioenergetics-berlin.jpg"','src="data:image/jpeg;base64,'+berlin+'"')}
   ${footer}
 </div>
 <div id="company" data-page hidden>
@@ -40,7 +41,7 @@ const html=`<!DOCTYPE html>
   </section>
   <section class="hero compact">
     <div class="panel"><h2>Work with Harri</h2><p>Bring an AI or product question. Or invite Harri to speak to your team.</p><a href="#personal">Consulting and talks →</a></div>
-    <div class="panel black"><h2>Know Thyself</h2><p>Start a conversation with SANA. Decide later whether you’d like to keep it.</p><a href="https://knowthyself.page/">Try Know Thyself ↗</a></div>
+    <div class="panel black"><h2>Know Thyself</h2><p>Over 1,000 hours of engineering and philosophy went into SANA. What makes an AI feel present in conversation?</p><a href="https://knowthyself.page/">Try Know Thyself ↗</a></div>
   </section>
   <footer><span>Sarsa Formation OÜ</span><a href="https://formation.sarsa.art/terms.html">Terms</a><a href="https://formation.sarsa.art/privacy.html">Privacy</a><a href="https://formation.sarsa.art/refunds.html">Refunds</a></footer>
 </div>
