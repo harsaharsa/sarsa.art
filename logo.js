@@ -9,7 +9,7 @@
   const player = lottie.loadAnimation({
     container: box, renderer: 'svg', autoplay: false, loop: true,
     animationData: JSON.parse(document.getElementById('logo-data').textContent),
-    rendererSettings: {viewBoxSize:'163 133 768 418', preserveAspectRatio:'xMidYMid meet'}
+    rendererSettings: {viewBoxSize:box.dataset.viewbox, preserveAspectRatio:'xMidYMid meet'}
   })
   function update() {
     button.textContent = paused ? 'Play motion' : 'Pause motion'

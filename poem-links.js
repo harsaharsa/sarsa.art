@@ -1,7 +1,6 @@
-// Forward only known poem titles. The new navigation uses ordinary fragment links.
-function followPoem() {
-  const title = location.hash.slice(1)
-  if (["a-burning-sensation","a-familiar-scene","cardiopulmonary-resuscitation","cinderella-time","desert-queen-unchained","dietary-restrictions","how-you-can-meet-your-mother","i-have-hunted-for-her","litany-for-the-body","mi-amore","my-biggest-fear","neon-butterfly","new-apartment-smell","on-autonomy","on-the-divine-feminine","on-the-divine-masculine","reflections","sunday-service","sweet-was-yesterday","sympathy-for-myself","thats-me-in-the-corner","the-cloakroom","the-rave","thermonuclear-reaction","twinkle-twinkle"].includes(title)) location.replace('https://poetry.sarsa.art/#' + title)
+function followPoem(){
+  const slug=location.hash.slice(1)
+  if(["a-burning-sensation","litany-for-the-body","twinkle-twinkle","sympathy-for-myself","how-you-can-meet-your-mother","on-the-divine-feminine","on-the-divine-masculine","neon-butterfly","reflections","desert-queen-unchained","cinderella-time","cardiopulmonary-resuscitation","sunday-service","thats-me-in-the-corner","a-familiar-scene","the-rave","the-cloakroom","new-apartment-smell","on-autonomy","my-biggest-fear","thermonuclear-reaction","mi-amore","dietary-restrictions","i-have-hunted-for-her","sweet-was-yesterday"].includes(slug))location.replace('https://poetry.sarsa.art/#'+slug)
 }
 followPoem()
-window.addEventListener('hashchange', followPoem)
+window.addEventListener('hashchange',followPoem)
