@@ -31,7 +31,7 @@ try {
  for(const [slug,title,stanzas] of poems){
    const lines=read(directory+slug+'.txt','utf8').replaceAll('\r','').trimEnd().split('\n')
    assert.equal(title,lines.shift().trim())
-   assert.deepEqual(stanzas,lines.join('\n').replace(/^\n+/,'').split(/\n(?:[ \t]*\n)+/).map(s=>s.split('\n').map(l=>/^<br\/?>$/.test(l)?'':l)),slug)
+   assert.deepEqual(stanzas,lines.join('\n').replace(/^\n+/,'').split(/\n(?:[ \t]*\n)+/).map(s=>s.split('\n').map(l=>/^<br\/?>$/.test(l)?'':l.replace(/(\*\*|\*)([^*]+)\1/g,'$2'))),slug)
  }
  await page.goto(site.origin+'/#the-cloakroom')
  await anchor('the-cloakroom')

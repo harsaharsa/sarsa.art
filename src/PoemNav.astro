@@ -1,5 +1,5 @@
 ---
-import {collection} from './poems/collection.mjs'
+import {collection,plainLine} from './poems/collection.mjs'
 interface Props {path:string;grid:boolean}
 const {path,grid}=Astro.props
 const n=collection.length
@@ -9,7 +9,7 @@ const previous=collection[(index+n-1)%n]
 const next=collection[(index+1)%n]
 const number=(i:number)=>String(i+1).padStart(2,'0')
 ---
-<header>
+<header lang="en">
   <nav aria-label="Poetry">
     <details id="contents">
       <summary><span class="lines" aria-hidden="true"></span>Poems</summary>
@@ -22,7 +22,7 @@ const number=(i:number)=>String(i+1).padStart(2,'0')
           {collection.map((p,i)=>
             <li><a href={grid?'#'+p.slug:'/'+p.slug+'/'} aria-current={i===index?'page':undefined}>
               <span class="number" aria-hidden="true">{number(i)}</span>
-              <span><span class="poem-name">{p.title}</span><span class="opening">{p.stanzas[0][0]}</span></span>
+              <span lang={p.lang}><span class="poem-name">{p.title}</span><span class="opening">{plainLine(p.stanzas[0][0])}</span></span>
             </a></li>)}
         </ol>
         <p role="status" hidden>No matching poems.</p>
@@ -38,7 +38,7 @@ const number=(i:number)=>String(i+1).padStart(2,'0')
         <a class="prev" href={'/'+previous.slug+'/'} aria-label={'Previous poem, '+previous.title}>←</a>
         <a class="position" href={current?'/#'+current.slug:'/'} aria-label={current?number(index)+' / '+n+' '+current.title+', find in the collection':undefined} title={current?'Find this poem in the collection':'Read this poem on its own'}>
           <span class="number"><span class="ordinal">{number(index)}</span> / {n}</span>
-          <span class="title">{current?.title}</span>
+          <span class="title" lang={current?.lang}>{current?.title}</span>
         </a>
         <a class="next" href={'/'+next.slug+'/'} aria-label={'Next poem, '+next.title}>→</a>
       </div>}

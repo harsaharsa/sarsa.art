@@ -98,6 +98,7 @@ if(poems.length){
     position.setAttribute('aria-label',String(index+1).padStart(2,'0')+' / '+poems.length+' '+name+', read on its own')
     ordinal.textContent=String(index+1).padStart(2,'0')
     title.textContent=name
+    title.lang=poems[index].lang
     const n=poems.length
     const before=(index+n-1)%n,after=(index+1)%n
     prev.href=links[before].hash

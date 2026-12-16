@@ -3,19 +3,19 @@ import {collection} from './poems/collection.mjs'
 import PoemNav from './PoemNav.astro'
 import Player from './shared/Player.astro'
 import './reader.css'
-interface Props {title:string;description:string;path:string;grid?:boolean;poem?:boolean}
-const {title,description,path,grid=false,poem=false}=Astro.props
+interface Props {title:string;description:string;path:string;grid?:boolean;poem?:boolean;lang?:string}
+const {title,description,path,grid=false,poem=false,lang='en'}=Astro.props
 const url=new URL(path,Astro.site)
 const image=new URL('/og-image.jpg',Astro.site)
 const schema={
  '@context':'https://schema.org','@type':poem?'CreativeWork':grid?'CollectionPage':'ContactPage',
- name:title,url,description,inLanguage:'en',
+ name:title,url,description,inLanguage:lang,
  author:{'@type':'Person',name:'Harri Sakari Sarsa',url:'https://www.sarsa.art/'},
- ...(grid?{hasPart:collection.map(p=>({'@type':'CreativeWork',name:p.title,url:new URL('/'+p.slug+'/',Astro.site)}))}:{})
+ ...(grid?{hasPart:collection.map(p=>({'@type':'CreativeWork',name:p.title,inLanguage:p.lang,url:new URL('/'+p.slug+'/',Astro.site)}))}:{})
 }
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -36,7 +36,7 @@ const schema={
   {grid && <Player/>}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a lang="en" class="skip" href="#main">Skip to content</a>
   <PoemNav {path} {grid}/>
   <main id="main"><slot/></main>
   <script>

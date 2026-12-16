@@ -3,6 +3,17 @@ import {rows} from './grid.mjs'
 
 const dir='src/poems/txt'
 const reserved=new Set(['contact','work','portfolio','consulting','speaking','top','main','poetry','404','assets','index','home','images','know-thyself'])
+/** Split a single line into plain text and emphasis. Astro escapes each part.
+ * @param {string} line
+ */
+export function verseParts(line){
+  return line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part,i)=>{
+    if(i%2===0)return {kind:'text',text:part}
+    if(part.startsWith('**'))return {kind:'strong',text:part.slice(2,-2)}
+    return {kind:'em',text:part.slice(1,-1)}
+  }).filter(part=>part.text.length)
+}
+export const plainLine=line=>verseParts(line).map(p=>p.text).join('')
 export function parsePoem(slug,text){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||reserved.has(slug))throw Error('Invalid or reserved poem URL '+slug)
   const [first,...body]=text.replaceAll('\r','').split('\n')
@@ -27,6 +38,6 @@ export function validate(grid,slugs){
 const files=readdirSync(dir).filter(f=>f.endsWith('.txt')).map(f=>f.slice(0,-4))
 validate(rows,files)
 export const collection=rows.flat().filter(c=>c.kind==='poem').map(c=>({
-  ...parsePoem(c.slug,readFileSync(dir+'/'+c.slug+'.txt','utf8')),bg:c.bg
+  ...parsePoem(c.slug,readFileSync(dir+'/'+c.slug+'.txt','utf8')),bg:c.bg,lang:c.lang
 }))
 export const bySlug=new Map(collection.map(p=>[p.slug,p]))

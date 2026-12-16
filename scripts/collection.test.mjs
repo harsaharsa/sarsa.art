@@ -1,13 +1,20 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read,existsSync} from 'node:fs'
-import {collection,parsePoem,validate} from '../src/poems/collection.mjs'
+import {collection,parsePoem,validate,verseParts,plainLine} from '../src/poems/collection.mjs'
 import {closeLoop} from '../brand/loop.mjs'
 import {rows} from '../src/poems/grid.mjs'
 
 test('Stanzas, line breaks, Unicode and literal text are preserved',()=>{
  const verse=parsePoem('poem','Taivas\r\n\r\nOne\r\n<br>\r\n  Two\r\n\r\nThree & ä\n<br/>\n<em>Four</em>')
  assert.deepEqual(verse.stanzas,[['One','','  Two'],['Three & ä','','<em>Four</em>']])
+})
+test('Emphasis stays within a line and metadata gets plain text',()=>{
+ assert.deepEqual(verseParts('You **are** *here*'),[
+   {kind:'text',text:'You '},{kind:'strong',text:'are'},{kind:'text',text:' '},{kind:'em',text:'here'}
+ ])
+ assert.equal(plainLine('You **are** *here*'),'You are here')
+ assert.equal(plainLine('<b>literal</b> *unfinished'),'<b>literal</b> *unfinished')
 })
 test('Reject empty content and collisions with routes',()=>{
  for(const [key,value] of [['a','Title\n<br>'],['b','\nBody'],['contact','Title\nBody'],['a b','Title\nBody']])
