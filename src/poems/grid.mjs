@@ -25,7 +25,6 @@ export const rows=[
   [space(1, "wide"), poem("the-cloakroom", "#F7F6EB", 2), space(1, "wide")],
   [poem("new-apartment-smell", "#F7F6EB", 2), photo("wistful", 2)],
   [space(2, "wide"), space(1, "#FFD700"), poem("on-autonomy", "#000", 1)],
-  [poem("henkilokohtainen-kansalliseetos", "#A1A8FF", 2, "fi"), space(2, "wide")],
   [space(1, "wide"), photo("stare", 2), poem("my-biggest-fear", "#F7F6EB", 1)],
   [space(1, "wide"), poem("thermonuclear-reaction", "#FFD700", 1), photo("sad", 2)],
   [poem("mi-amore", "#000", 1), space(1, "#000"), space(2, "wide")],
