@@ -12,6 +12,7 @@
     rendererSettings: {viewBoxSize:box.dataset.viewbox, preserveAspectRatio:'xMidYMid meet'}
   })
   function update() {
+    button.dataset.paused = String(paused)
     button.textContent = paused ? 'Play motion' : 'Pause motion'
     if (paused || document.hidden || !visible || print.matches) player.pause()
     else player.play()
